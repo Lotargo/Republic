@@ -1,0 +1,2024 @@
+{
+  "title": "Republic: каталог кандидатов методов iikoCloud API",
+  "checkedDate": "2026-12-09",
+  "description": "Подмножество путей-кандидатов для проектных сценариев; составлено по официальным руководствам (123 полных пути и 2 сокращённых, нормализованных по семейству). Не полный OpenAPI, не гарантия доступности, не готовая конфигурация инструментария агента.",
+  "baseUrl": "https://api-ru.iiko.services",
+  "openApiUrl": "https://api-ru.iiko.services/api-docs/docs",
+  "verification": "JSON OpenAPI не удалось получить в ходе исследования; существование HTTP метода/пути и схемы проверить по paths на локальном стенде перед использованием.",
+  "phaseDefinitions": {
+    "0": "обследование",
+    "1": "персонал",
+    "2": "кухня онлайн",
+    "3": "зоны",
+    "4": "бэк-офис и аналитика",
+    "5": "агент/уведомления"
+  },
+  "policies": {
+    "read": "Чтение в разрешённой области; POST не означает запись",
+    "service": "Сервисный метод; не инструмент LLM",
+    "controlled_write": "Запись через доменный сервис с авторизованным инициатором и проверкой/подтверждением",
+    "restricted_write": "Только уполномоченный человек/администратор и регламент; не инструмент LLM"
+  },
+  "entries": [
+    {
+      "id": "auth.token",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/v2/access_token",
+      "policy": "service",
+      "phase": 0,
+      "description": "Получить временный JWT",
+      "notes": "appId, clientSecret, apiKey; хранить только на сервере",
+      "source": "https://api.iiko.help/docs/concepts/authorization/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "organization.list",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/1/organizations",
+      "policy": "read",
+      "phase": 0,
+      "description": "Доступные организации",
+      "notes": "Scope ключа; получить organizationId",
+      "source": "https://api.iiko.help/docs/guides/organizations-and-terminals/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "organization.settings",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/1/organizations/settings",
+      "policy": "read",
+      "phase": 0,
+      "description": "Настройки организации",
+      "notes": "Проверить доступные настройки",
+      "source": "https://api.iiko.help/docs/guides/organizations-and-terminals/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "organization.tree",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v2/organizations/tree",
+      "policy": "read",
+      "phase": 0,
+      "description": "Дерево подразделений",
+      "notes": "Не путать торговую точку и юрлицо",
+      "source": "https://api.iiko.help/docs/guides/restaurant-chains/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "terminal.group.list",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/1/terminal_groups",
+      "policy": "read",
+      "phase": 0,
+      "description": "Терминальные группы",
+      "notes": "Определить terminalGroupId",
+      "source": "https://api.iiko.help/docs/guides/organizations-and-terminals/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "terminal.group.alive",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/1/terminal_groups/is_alive",
+      "policy": "read",
+      "phase": 0,
+      "description": "Доступность терминалов",
+      "notes": "Проверять перед операциями и при сбоях",
+      "source": "https://api.iiko.help/docs/guides/health-check/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "terminal.list",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/terminals/v1/terminals/list",
+      "policy": "read",
+      "phase": 0,
+      "description": "Справочник терминалов",
+      "notes": "Инвентаризация POS",
+      "source": "https://api.iiko.help/docs/guides/fiscal-registers-and-terminals/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "terminal.cash-register.list",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/terminals/v1/cash-registers/list",
+      "policy": "read",
+      "phase": 0,
+      "description": "Справочник ККТ",
+      "notes": "Не означает удалённую фискализацию",
+      "source": "https://api.iiko.help/docs/guides/fiscal-registers-and-terminals/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "license.list",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/licenses/v2/list",
+      "policy": "read",
+      "phase": 0,
+      "description": "Лицензии по организациям/приложению",
+      "notes": "Нужен moduleId для соответствующего приложения; не универсальная проверка прав",
+      "source": "https://api.iiko.help/docs/guides/api-licenses/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "payment.type.list",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/1/payment_types",
+      "policy": "read",
+      "phase": 0,
+      "description": "Типы оплат",
+      "notes": "Фискализация/эквайер проверяются отдельно",
+      "source": "https://api.iiko.help/docs/guides/payment-types/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "discount.list",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/1/discounts",
+      "policy": "read",
+      "phase": 2,
+      "description": "Доступные скидки RMS",
+      "notes": "Только подходящие условия выгрузки",
+      "source": "https://api.iiko.help/docs/guides/discounts/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "command.status",
+      "domain": "platform",
+      "httpMethod": "POST",
+      "path": "/api/1/commands/status",
+      "policy": "read",
+      "phase": 0,
+      "description": "Состояние асинхронной команды",
+      "notes": "correlationId и статус; не считать HTTP 200 успехом",
+      "source": "https://api.iiko.help/docs/concepts/order-creation/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.list",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/employee/list",
+      "policy": "read",
+      "phase": 1,
+      "description": "Список работников",
+      "notes": "filters, limit, offset; ПД под RBAC",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.get",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/employee/get",
+      "policy": "read",
+      "phase": 1,
+      "description": "Карточка сотрудника",
+      "notes": "iiko id; проверить поля ответа",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.info",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/1/employees/info",
+      "policy": "read",
+      "phase": 1,
+      "description": "Информация о сотруднике",
+      "notes": "organizationId, id",
+      "source": "https://api.iiko.help/docs/guides/employees/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.positions.list",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/positions/list",
+      "policy": "read",
+      "phase": 1,
+      "description": "Должности и параметры оплаты",
+      "notes": "roleId; персональные ставки защищены",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.attendance-type.list",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/attendance-type/list",
+      "policy": "read",
+      "phase": 1,
+      "description": "Справочник видов явок",
+      "notes": "Использовать код/ID по спецификации",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.attendance.list",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/attendance/list",
+      "policy": "read",
+      "phase": 1,
+      "description": "Явки за интервал",
+      "notes": "organizationId, startAt/endAt, isClosed; open endAt=null в ответе; shouldIncludePaymentDetails=true включает paymentDetails с расчётом оплаты явки, ограничить ролью и сверить.",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.attendance.create",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/attendance/create",
+      "policy": "controlled_write",
+      "phase": 1,
+      "description": "Создать закрытую явку",
+      "notes": "organizationId, employeeId, roleId, startAt, endAt; открытая явка через create невозможна; isConfirmedManually для согласованной ручной отметки; personalStartAt/personalEndAt по правилам API.",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.attendance.update",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/attendance/update",
+      "policy": "controlled_write",
+      "phase": 1,
+      "description": "Исправить явку",
+      "notes": "В руководстве упомянут update; поля и доступность проверить, причина и подтверждение менеджера обязательны; в гайде путь приведён сокращённо, полный путь составлен по указанному семейству, проверка OpenAPI обязательна.",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented_short_path",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.shift.in",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/1/employees/shift/clockin",
+      "policy": "controlled_write",
+      "phase": 1,
+      "description": "Открыть личную смену POS",
+      "notes": "organizationId, terminalGroupId, employeeId; только реальная авторизованная отметка",
+      "source": "https://api.iiko.help/docs/guides/employees/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.shift.open",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/1/employees/shift/is_open",
+      "policy": "read",
+      "phase": 1,
+      "description": "Проверить личную смену",
+      "notes": "Не путать с кассовой сменой или табелем",
+      "source": "https://api.iiko.help/docs/guides/employees/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.shift.out",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/1/employees/shift/clockout",
+      "policy": "controlled_write",
+      "phase": 1,
+      "description": "Закрыть личную смену",
+      "notes": "Проверить открытые заказы и результат; не дублировать явку",
+      "source": "https://api.iiko.help/docs/guides/employees/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.create",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/employee/create",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Завести карточку сотрудника",
+      "notes": "Только HR/администратор",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.update",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/employee/update",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Обновить карточку",
+      "notes": "Только HR/администратор",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.fire",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/employee/fire",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Отметить увольнение в iiko",
+      "notes": "Не AI и не юридическое увольнение само по себе",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "staff.restore",
+      "domain": "staff",
+      "httpMethod": "POST",
+      "path": "/api/employees/v1/employee/restore",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Восстановить карточку",
+      "notes": "Только HR/администратор",
+      "source": "https://api.iiko.help/docs/guides/employee-lifecycle/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "menu.external.list",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/2/menu",
+      "policy": "read",
+      "phase": 2,
+      "description": "Список внешних меню и категорий цен",
+      "notes": "organizationIds; необходимо настроить внешнее меню",
+      "source": "https://api.iiko.help/docs/guides/external-menu/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "menu.external.get",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/menu/v3/by_id",
+      "policy": "read",
+      "phase": 2,
+      "description": "Полное внешнее меню",
+      "notes": "externalMenuId, organizationId, priceCategoryId?; размеры/модификаторы",
+      "source": "https://api.iiko.help/docs/guides/external-menu/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "product.list",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v2/product/list",
+      "policy": "read",
+      "phase": 2,
+      "description": "Номенклатура",
+      "notes": "Фильтры, пагинация; не вся номенклатура предназначена гостю",
+      "source": "https://api.iiko.help/docs/guides/erp-crm-integration/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "product.update",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v2/product/update",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Изменить карточку товара",
+      "notes": "Только ответственный за номенклатуру",
+      "source": "https://api.iiko.help/docs/guides/fiscal-registers-and-terminals/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "product.barcodes",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v2/product/update_barcodes",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Обновить штрихкоды",
+      "notes": "Не подменять коды маркировки",
+      "source": "https://api.iiko.help/docs/guides/fiscal-registers-and-terminals/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "product.group.list",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v2/group/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Группы номенклатуры",
+      "notes": "Фильтры и ревизии",
+      "source": "https://api.iiko.help/docs/guides/nomenclature-groups/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "product.group.create",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v2/group/create",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Создать группу",
+      "notes": "Согласованное администрирование",
+      "source": "https://api.iiko.help/docs/guides/nomenclature-groups/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "product.group.update",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v2/group/update",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Изменить группу",
+      "notes": "Согласованное администрирование",
+      "source": "https://api.iiko.help/docs/guides/nomenclature-groups/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "product.group.delete",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v2/group/delete",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Пометить группу удалённой",
+      "notes": "Рекурсивный эффект; не давать агенту",
+      "source": "https://api.iiko.help/docs/guides/nomenclature-groups/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "product.group.restore",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v2/group/restore",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Восстановить группу",
+      "notes": "Проверить дочерние элементы",
+      "source": "https://api.iiko.help/docs/guides/nomenclature-groups/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "recipe.get",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v3/assembly-chart/get",
+      "policy": "read",
+      "phase": 2,
+      "description": "Технологическая карта",
+      "notes": "Дата действия/продукт; извлечение из снимка с возможной задержкой",
+      "source": "https://api.iiko.help/docs/guides/assembly-charts/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "recipe.list",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v3/assembly-chart/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Список технологических карт",
+      "notes": "Версии по периоду",
+      "source": "https://api.iiko.help/docs/guides/assembly-charts/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "recipe.create",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v3/assembly-chart/create",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Создать техкарту",
+      "notes": "Технолог/утверждение; влияет на себестоимость",
+      "source": "https://api.iiko.help/docs/guides/assembly-charts/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "recipe.update",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v3/assembly-chart/update",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Обновить техкарту",
+      "notes": "Проверить версионность и закрытые периоды",
+      "source": "https://api.iiko.help/docs/guides/assembly-charts/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "recipe.delete",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/nomenclature/v3/assembly-chart/delete",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Удалить техкарту",
+      "notes": "Не выдавать агенту",
+      "source": "https://api.iiko.help/docs/guides/assembly-charts/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stoplist.list",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/1/stop_lists",
+      "policy": "read",
+      "phase": 2,
+      "description": "Текущие стоп-листы",
+      "notes": "По терминальным группам; чтение на любом тарифе по гайду",
+      "source": "https://api.iiko.help/docs/guides/stop-lists/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stoplist.check",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/1/stop_lists/check",
+      "policy": "read",
+      "phase": 2,
+      "description": "Проверка позиций корзины",
+      "notes": "Enterprise; на базовом тарифе проверить по прочитанному стоп-листу и итоговому ответу POS",
+      "source": "https://api.iiko.help/docs/guides/stop-lists/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stoplist.add",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/1/stop_lists/add",
+      "policy": "controlled_write",
+      "phase": 2,
+      "description": "Установить ограничение продаж",
+      "notes": "Enterprise, iikoFront >= 8.6.1 по гайду, доп. права; только подтверждённая команда",
+      "source": "https://api.iiko.help/docs/guides/stop-lists/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stoplist.remove",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/1/stop_lists/remove",
+      "policy": "controlled_write",
+      "phase": 2,
+      "description": "Снять позицию стоп-листа",
+      "notes": "Enterprise, права и версия Front; подтвердить наличие",
+      "source": "https://api.iiko.help/docs/guides/stop-lists/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stoplist.clear",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/1/stop_lists/clear",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Очистить стоп-лист",
+      "notes": "Enterprise; массовое изменение не давать агенту",
+      "source": "https://api.iiko.help/docs/guides/stop-lists/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "combo.list",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/1/combo",
+      "policy": "read",
+      "phase": 2,
+      "description": "Возможные комбо",
+      "notes": "Сверить правила и ограничения",
+      "source": "https://api.iiko.help/docs/guides/combo/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "combo.calculate",
+      "domain": "menu",
+      "httpMethod": "POST",
+      "path": "/api/1/combo/calculate",
+      "policy": "read",
+      "phase": 2,
+      "description": "Расчёт комбо",
+      "notes": "Размеры/модификаторы и валидность цены",
+      "source": "https://api.iiko.help/docs/guides/combo/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "order.table.create",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/order/create",
+      "policy": "controlled_write",
+      "phase": 3,
+      "description": "Создать заказ на стол",
+      "notes": "Принимается асинхронно; проверить id/correlationId и POS",
+      "source": "https://api.iiko.help/docs/guides/create-table-order/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "order.table.get",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/order/by_id",
+      "policy": "read",
+      "phase": 3,
+      "description": "Заказ по ID",
+      "notes": "Документированный метод из обзора AI; в гайде путь приведён сокращённо, полный путь составлен по указанному семейству, проверка OpenAPI обязательна.",
+      "source": "https://api.iiko.help/docs/guides/ai-agent-and-api-methods/",
+      "verification": {
+        "guide": "documented_short_path",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "order.table.list-by-table",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/order/by_table",
+      "policy": "read",
+      "phase": 3,
+      "description": "Заказы на столе",
+      "notes": "Не общий список всех заказов за дату",
+      "source": "https://api.iiko.help/docs/guides/qr-table-orders/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "order.table.init",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/order/init_by_table",
+      "policy": "controlled_write",
+      "phase": 3,
+      "description": "Инициализировать заказ по столу",
+      "notes": "Для QR-сценария получить orderId через by_table",
+      "source": "https://api.iiko.help/docs/guides/qr-table-orders/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "order.table.add-items",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/order/add_items",
+      "policy": "controlled_write",
+      "phase": 3,
+      "description": "Добавить позиции в открытый заказ",
+      "notes": "Проверить заказ/статус/конкуренцию",
+      "source": "https://api.iiko.help/docs/guides/qr-table-orders/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.restrictions",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/delivery_restrictions",
+      "policy": "read",
+      "phase": 2,
+      "description": "Ограничения и условия доставки",
+      "notes": "Организация, зоны, часы",
+      "source": "https://api.iiko.help/docs/guides/organizations-and-terminals/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.allowed",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/delivery_restrictions/allowed",
+      "policy": "read",
+      "phase": 2,
+      "description": "Проверить возможность доставки",
+      "notes": "Адрес/время и доступные условия",
+      "source": "https://api.iiko.help/docs/guides/create-delivery-order/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.order-types",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/order_types",
+      "policy": "read",
+      "phase": 2,
+      "description": "Типы заказов доставки/самовывоза",
+      "notes": "Не хардкодить UUID",
+      "source": "https://api.iiko.help/docs/guides/create-delivery-order/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.create",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/create",
+      "policy": "controlled_write",
+      "phase": 2,
+      "description": "Создать заказ доставки / самовывоза",
+      "notes": "Внешний заказ, товары, условия, тип оплаты; проверить факт принятия кассой",
+      "source": "https://api.iiko.help/docs/guides/create-delivery-order/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.get",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/by_id",
+      "policy": "read",
+      "phase": 2,
+      "description": "Заказ доставки по ID",
+      "notes": "Запрашивать при неполном событии",
+      "source": "https://api.iiko.help/docs/guides/get-orders/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.list-date-status",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/by_delivery_date_and_status",
+      "policy": "read",
+      "phase": 2,
+      "description": "Доставки за период и по статусу",
+      "notes": "Пагинация/ограничение периода по справочнику",
+      "source": "https://api.iiko.help/docs/guides/get-orders/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.list-date-phone",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/by_delivery_date_and_phone",
+      "policy": "read",
+      "phase": 2,
+      "description": "Поиск заказа по периоду/телефону",
+      "notes": "Только авторизованный сотрудник, ПД",
+      "source": "https://api.iiko.help/docs/guides/get-orders/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.by-revision",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/by_revision",
+      "policy": "read",
+      "phase": 2,
+      "description": "Изменившиеся доставки",
+      "notes": "Хранить startRevision per scope; идемпотентное применение",
+      "source": "https://api.iiko.help/docs/guides/get-orders/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.status",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/update_order_delivery_status",
+      "policy": "controlled_write",
+      "phase": 2,
+      "description": "Изменить статус доставки",
+      "notes": "Допустимые переходы зависят от схемы оплаты",
+      "source": "https://api.iiko.help/docs/guides/delivery-management/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.assign",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/update_order_courier",
+      "policy": "controlled_write",
+      "phase": 2,
+      "description": "Назначить курьера",
+      "notes": "Только курьерская доставка и разрешённый сотрудник",
+      "source": "https://api.iiko.help/docs/guides/delivery-management/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.cancel",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/deliveries/cancel",
+      "policy": "restricted_write",
+      "phase": 2,
+      "description": "Отменить доставку",
+      "notes": "Роль, причина, возврат/оплата отдельным контуром",
+      "source": "https://api.iiko.help/docs/guides/delivery-management/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "delivery.cancel-causes",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/cancel_causes",
+      "policy": "read",
+      "phase": 2,
+      "description": "Причины отмены",
+      "notes": "Справочник, не выдумывать ID",
+      "source": "https://api.iiko.help/docs/guides/delivery-management/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "courier.list",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/employees/couriers",
+      "policy": "read",
+      "phase": 2,
+      "description": "Список курьеров",
+      "notes": "Не использовать для общего HR-списка",
+      "source": "https://api.iiko.help/docs/guides/couriers/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "courier.location",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/employees/couriers/active_location",
+      "policy": "read",
+      "phase": 4,
+      "description": "Текущая локация подключенного курьера",
+      "notes": "Не использовать для слежки вне задачи доставки; RBAC",
+      "source": "https://api.iiko.help/docs/guides/couriers/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "courier.shifts",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/employees/shifts/by_courier",
+      "policy": "read",
+      "phase": 4,
+      "description": "Курьерские смены",
+      "notes": "Не общий табель",
+      "source": "https://api.iiko.help/docs/guides/couriers/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "reserve.sections",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/reserve/available_restaurant_sections",
+      "policy": "read",
+      "phase": 3,
+      "description": "Залы и столы для бронирования",
+      "notes": "terminalGroupIds; это справочник, не гарантия свободы на интервале",
+      "source": "https://api.iiko.help/docs/guides/table-reservations/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "reserve.workload",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/reserve/restaurant_sections_workload",
+      "policy": "read",
+      "phase": 3,
+      "description": "Нагрузка залов по интервалу",
+      "notes": "restaurantSectionIds, dateFrom/dateTo; сверить coverage активных заказов",
+      "source": "https://api.iiko.help/docs/guides/table-reservations/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "reserve.create",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/reserve/create",
+      "policy": "controlled_write",
+      "phase": 3,
+      "description": "Создать резерв",
+      "notes": "organizationId, customer, phone, durationInMinutes, shouldRemind, tableIds, estimatedStartTime",
+      "source": "https://api.iiko.help/docs/guides/table-reservations/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "reserve.status",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/reserve/status_by_id",
+      "policy": "read",
+      "phase": 3,
+      "description": "Статусы резервов по ID",
+      "notes": "organizationId, reserveIds; подтверждение POS",
+      "source": "https://api.iiko.help/docs/guides/table-reservations/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "reserve.change-tables",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/reserve/change_tables",
+      "policy": "controlled_write",
+      "phase": 3,
+      "description": "Перенести резерв на столы",
+      "notes": "Проверить новый интервал и допустимость переноса",
+      "source": "https://api.iiko.help/docs/guides/table-reservations/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "reserve.change-start",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/reserve/change_estimated_start_time",
+      "policy": "controlled_write",
+      "phase": 3,
+      "description": "Изменить начало резерва",
+      "notes": "Не считать это продлением длительности; проверить конфликт",
+      "source": "https://api.iiko.help/docs/guides/table-reservations/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "reserve.cancel",
+      "domain": "orders",
+      "httpMethod": "POST",
+      "path": "/api/1/reserve/cancel",
+      "policy": "controlled_write",
+      "phase": 3,
+      "description": "Отменить резерв",
+      "notes": "Только после подтверждения кассой; обязательная причина",
+      "source": "https://api.iiko.help/docs/guides/table-reservations/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.programs",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/program",
+      "policy": "read",
+      "phase": 3,
+      "description": "Программы лояльности",
+      "notes": "Отдельно проверить депозитный модуль",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.customer.get",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/customer/info",
+      "policy": "read",
+      "phase": 3,
+      "description": "Карточка гостя, баланс в разрешённой схеме",
+      "notes": "Доступ только по RBAC, не выдавать телефоны модели",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.customer.upsert",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/customer/create_or_update",
+      "policy": "controlled_write",
+      "phase": 3,
+      "description": "Создать/обновить гостя",
+      "notes": "Утверждённые основания обработки ПД и исключение дублей",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.calculate",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/calculate",
+      "policy": "read",
+      "phase": 2,
+      "description": "Расчёт скидок/бонусов для заказа",
+      "notes": "Повторить проверку перед подтверждением",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.transactions.date",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/customer/transactions/by_date",
+      "policy": "read",
+      "phase": 4,
+      "description": "Транзакции гостя за период",
+      "notes": "Только авторизованная сверка",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.transactions.revision",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/customer/transactions/by_revision",
+      "policy": "read",
+      "phase": 4,
+      "description": "Инкрементальная выборка транзакций",
+      "notes": "Cursor по scope",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.wallet.topup",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/customer/wallet/topup",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Пополнение кошелька программы",
+      "notes": "Не банковский платёж и не универсальный депозит; согласовать правила",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.wallet.charge",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/customer/wallet/chargeoff",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Расход кошелька программы",
+      "notes": "Только подтверждённый расчёт; не предоставлять агенту",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.wallet.hold",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/customer/wallet/hold",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Резервирование бонусов",
+      "notes": "Не эквайринг; операция с балансом",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.wallet.cancel-hold",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/customer/wallet/cancel_hold",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Снятие холда бонусов",
+      "notes": "Сверить конкретную транзакцию и политику",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "loyalty.sms",
+      "domain": "loyalty",
+      "httpMethod": "POST",
+      "path": "/api/1/loyalty/iiko/message/send_sms",
+      "policy": "restricted_write",
+      "phase": 5,
+      "description": "Отправка SMS гостю",
+      "notes": "Канал и основания рассылки; без массовой отправки агентом",
+      "source": "https://api.iiko.help/docs/guides/loyalty/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.storages",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v2/storages/list",
+      "policy": "read",
+      "phase": 2,
+      "description": "Складские справочники",
+      "notes": "IDs складов, связь с организациями",
+      "source": "https://api.iiko.help/docs/guides/inventory/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.stores",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v1/stores/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Склады для сценариев закупки",
+      "notes": "Согласно гайду закупок; не смешивать версии",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.balance",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v1/stock_balance/list",
+      "policy": "read",
+      "phase": 2,
+      "description": "Складские остатки",
+      "notes": "Дата, организации, склад; остаток не равен готовности блюда",
+      "source": "https://api.iiko.help/docs/guides/inventory/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.incoming",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v1/incoming_invoice/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Приходные накладные",
+      "notes": "Проверка импорта ЭДО",
+      "source": "https://api.iiko.help/docs/guides/inventory/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.outgoing",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v1/outgoing_invoice/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Расходные накладные",
+      "notes": "Документы за период",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.writeoffs",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v2/writeoff_document/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Акты списания",
+      "notes": "Фильтры/детализация",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.production",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v2/production_document/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Акты приготовления",
+      "notes": "Сверка выпуска",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.disassemble",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v2/disassemble_document/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Акты разбора",
+      "notes": "Сверка движения",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.transfer",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v2/internal_transfer/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Внутренние перемещения",
+      "notes": "Склады/организации",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.transform",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v1/transformation_document/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Документы переработки",
+      "notes": "Сверка движения",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.counteragents",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v1/counteragents/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Контрагенты, в т.ч. поставщики",
+      "notes": "Фильтры type/revision, ограничить ПД",
+      "source": "https://api.iiko.help/docs/guides/counteragents/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.supplier-price",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v1/counteragents/pricelist/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Прайс-листы поставщиков",
+      "notes": "Сопоставить товар/фасовку/единицу",
+      "source": "https://api.iiko.help/docs/guides/counteragents/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "stock.units",
+      "domain": "inventory",
+      "httpMethod": "POST",
+      "path": "/api/inventory/v1/measure_units/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Единицы измерения",
+      "notes": "Нормализация перед импортом/закупкой",
+      "source": "https://api.iiko.help/docs/guides/inventory/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.workflows.list",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/workflows/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Настроенные workflow",
+      "notes": "Создаются/настраиваются в UI",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.workflows.get",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/workflows/get",
+      "policy": "read",
+      "phase": 4,
+      "description": "Настройки процесса",
+      "notes": "Поставщики, товары, упаковки",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.workflows.activate",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/workflows/activate",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Включить процесс закупки",
+      "notes": "Только администратор",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.workflows.deactivate",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/workflows/deactivate",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Отключить процесс",
+      "notes": "Только администратор",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.orders.create",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/orders/create",
+      "policy": "controlled_write",
+      "phase": 4,
+      "description": "Создать заказ поставщику",
+      "notes": "Активный workflow; согласование суммы и поставщика",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.orders.get",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/orders/get",
+      "policy": "read",
+      "phase": 4,
+      "description": "Детали закупки",
+      "notes": "Сверка состояния",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.orders.list",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/orders/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Заказы поставщикам",
+      "notes": "Фильтры и период",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.orders.products",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/orders/products/add",
+      "policy": "controlled_write",
+      "phase": 4,
+      "description": "Добавить позиции в заявку",
+      "notes": "Согласованный черновик",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.orders.supplier",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/orders/supplier/select",
+      "policy": "controlled_write",
+      "phase": 4,
+      "description": "Выбрать поставщика",
+      "notes": "Согласованный черновик",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.orders.units",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/orders/units/select",
+      "policy": "controlled_write",
+      "phase": 4,
+      "description": "Выбрать упаковки/единицы",
+      "notes": "Проверка количества",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "purchasing.task.status",
+      "domain": "purchasing",
+      "httpMethod": "POST",
+      "path": "/api/purchasing/v1/orders/task_status",
+      "policy": "read",
+      "phase": 4,
+      "description": "Состояние задачи закупки",
+      "notes": "Асинхронный результат",
+      "source": "https://api.iiko.help/docs/guides/purchasing/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "finance.accounts.plan",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/finance/v1/chart-of-accounts/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "План счетов",
+      "notes": "Финансовая роль",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "finance.accounts.list",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/finance/v1/account/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Управленческие счета",
+      "notes": "Финансовая роль",
+      "source": "https://api.iiko.help/docs/guides/finance/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "finance.accounts.create",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/finance/v1/account/create",
+      "policy": "restricted_write",
+      "phase": 4,
+      "description": "Создать финансовый счёт",
+      "notes": "Это запись в учёте, не открытие банковского счёта",
+      "source": "https://api.iiko.help/docs/guides/finance/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "finance.cash-flow",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/finance/v1/cash-flow-category/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Статьи ДДС",
+      "notes": "Маппинг бухгалтерии",
+      "source": "https://api.iiko.help/docs/guides/finance/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "finance.balance",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/finance/v1/balance-sheet/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Баланс",
+      "notes": "Даты/организации; не подменяет регламентированный отчёт",
+      "source": "https://api.iiko.help/docs/guides/finance/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "finance.postings",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/finance/v1/account-posting/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Проводки",
+      "notes": "organizationIds, from/to, accountId по контракту",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "finance.account-transactions",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/finance/v1/account_transactions/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Движения на счёте",
+      "notes": "accountId, organizationId, from/to по контракту",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "finance.document-transactions",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/finance/v1/document_transactions/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Транзакции документа",
+      "notes": "documentId, organizationId",
+      "source": "https://api.iiko.help/docs/guides/analytics-and-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "report.columns",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/reporting/v1/olap/columns/get",
+      "policy": "read",
+      "phase": 4,
+      "description": "Допустимые поля OLAP",
+      "notes": "reportType; canGroup/canAggregate/canFilter",
+      "source": "https://api.iiko.help/docs/guides/olap-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "report.presets.list",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/reporting/v1/olap/presets/list",
+      "policy": "read",
+      "phase": 4,
+      "description": "Шаблоны OLAP",
+      "notes": "Доступные пресеты",
+      "source": "https://api.iiko.help/docs/guides/olap-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "report.presets.get",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/reporting/v1/olap/presets/get",
+      "policy": "read",
+      "phase": 4,
+      "description": "Получить пресет OLAP",
+      "notes": "Уточнить ID и схему",
+      "source": "https://api.iiko.help/docs/guides/olap-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "report.olap",
+      "domain": "finance",
+      "httpMethod": "POST",
+      "path": "/api/reporting/v1/olap/get",
+      "policy": "read",
+      "phase": 4,
+      "description": "Построить OLAP-отчёт",
+      "notes": "SALES/TRANSACTIONS/DELIVERIES, группировка/фильтры/агрегаты/период",
+      "source": "https://api.iiko.help/docs/guides/olap-reports/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "webhook.settings",
+      "domain": "events",
+      "httpMethod": "POST",
+      "path": "/api/1/webhooks/settings",
+      "policy": "read",
+      "phase": 0,
+      "description": "Конфигурация webhook",
+      "notes": "Проверить существующий URI и потребителей",
+      "source": "https://api.iiko.help/docs/guides/webhooks/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    },
+    {
+      "id": "webhook.configure",
+      "domain": "events",
+      "httpMethod": "POST",
+      "path": "/api/1/webhooks/update_settings",
+      "policy": "restricted_write",
+      "phase": 0,
+      "description": "Настроить webhook",
+      "notes": "У 1 организации один URI; изменение только с администратором",
+      "source": "https://api.iiko.help/docs/guides/webhooks/",
+      "verification": {
+        "guide": "documented",
+        "rawOpenApi": "not_checked",
+        "republicInstallation": "not_checked"
+      }
+    }
+  ]
+}
