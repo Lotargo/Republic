@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>РЦ «Империя» и НК «Republic» - Пилотные проекты</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #08090c;
+      --text: #f3f4f6;
+      --text-soft: #9ca3af;
+      --text-muted: #6b7280;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --sans: 'Inter', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: var(--sans);
+      color: var(--text);
+      background-color: #090a0d;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Interactive Animated SVG Contour Layer */
+    .bg-contour-layer {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .bg-contour-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    @keyframes contourFlowSlow {
+      to {
+        stroke-dashoffset: -1200;
+      }
+    }
+
+    @keyframes contourFlowReverse {
+      to {
+        stroke-dashoffset: 900;
+      }
+    }
+
+    .contour-base {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.065);
+      stroke-width: 1;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .contour-pulse {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.22);
+      stroke-width: 1.15;
+      stroke-dasharray: 120 480;
+      stroke-linecap: round;
+      vector-effect: non-scaling-stroke;
+      animation: contourFlowSlow 26s linear infinite;
+    }
+
+    .contour-pulse.alt {
+      stroke: rgba(255, 255, 255, 0.16);
+      stroke-dasharray: 85 365;
+      animation: contourFlowReverse 20s linear infinite;
+    }
+
+    .contour-reveal {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.34);
+      stroke-width: 1.15;
+      vector-effect: non-scaling-stroke;
+    }
+
+    .contour-node {
+      fill: rgba(255, 255, 255, 0.45);
+    }
+
+    @keyframes panelEnter {
+      from {
+        opacity: 0;
+        transform: translateY(14px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 760px;
+      border-radius: 22px;
+      background: linear-gradient(165deg, rgba(24, 26, 33, 0.84) 0%, rgba(12, 13, 17, 0.92) 100%);
+      backdrop-filter: blur(28px) saturate(160%);
+      -webkit-backdrop-filter: blur(28px) saturate(160%);
+      border: 1px solid var(--border-strong);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 32px 90px rgba(0, 0, 0, 0.68);
+      padding: 32px 34px 34px;
+      animation: panelEnter 0.4s var(--ease-out);
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 24px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .monogram {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      background: linear-gradient(180deg, #272a33 0%, #14161c 100%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 6px 18px rgba(0, 0, 0, 0.45);
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+      font-size: 16px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+      line-height: 1.25;
+    }
+
+    .section-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .pilot-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pilot-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 20px;
+      border-radius: 15px;
+      text-decoration: none;
+      color: inherit;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+      border: 1px solid var(--border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+      transition:
+        transform 0.2s var(--ease-out),
+        border-color 0.2s ease,
+        background 0.2s ease,
+        box-shadow 0.2s ease;
+    }
+
+    a.pilot-card:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.035) 100%);
+      border-color: rgba(255, 255, 255, 0.22);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 14px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    a.pilot-card:active {
+      transform: translateY(0) scale(0.992);
+    }
+
+    .pilot-card.planned {
+      opacity: 0.52;
+      pointer-events: none;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .pilot-title {
+      font-size: 15.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .pilot-desc {
+      font-size: 13px;
+      color: var(--text-soft);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    .btn-open {
+      flex-shrink: 0;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #0b0c10;
+      background: linear-gradient(180deg, #ffffff 0%, #e4e7ec 100%);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 4px 12px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    a.pilot-card:hover .btn-open {
+      background: linear-gradient(180deg, #ffffff 0%, #f0f2f6 100%);
+    }
+
+    .badge-soon {
+      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      white-space: nowrap;
+    }
+
+    @media (max-width: 600px) {
+      .shell {
+        padding: 22px 18px;
+        border-radius: 18px;
+      }
+      header {
+        align-items: flex-start;
+      }
+      h1 {
+        font-size: 18px;
+      }
+      .pilot-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+      .btn-open {
+        width: 100%;
+        text-align: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Animated Interactive SVG Contour Background Layer -->
+  <div class="bg-contour-layer" aria-hidden="true">
+    <svg
+      id="bg-contour-svg"
+      class="bg-contour-svg"
+      viewBox="0 0 1440 900"
+      preserveAspectRatio="xMidYMid slice"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <radialGradient id="cursor-mask-grad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+          <stop offset="55%" stop-color="#ffffff" stop-opacity="0.45" />
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+        </radialGradient>
+        <mask id="cursor-reveal-mask">
+          <rect width="1440" height="900" fill="#000000" />
+          <circle id="mask-spot" cx="720" cy="450" r="270" fill="url(#cursor-mask-grad)" />
+        </mask>
+      </defs>
+
+      <!-- Far architectural contour layer -->
+      <g id="layer-far">
+        <path
+          class="contour-base"
+          d="M -60 170 H 310 L 420 280 H 1020 L 1130 170 H 1500
+             M -60 730 H 280 L 400 610 H 1040 L 1160 730 H 1500
+             M 190 -40 V 940 M 1250 -40 V 940
+             M 420 280 V 610 M 1020 280 V 610"
+        />
+        <path
+          class="contour-base"
+          d="M 80 80 H 1360 V 820 H 80 Z
+             M 250 150 H 1190 V 750 H 250 Z"
+        />
+        <path
+          class="contour-pulse"
+          d="M -60 170 H 310 L 420 280 H 1020 L 1130 170 H 1500"
+        />
+        <path
+          class="contour-pulse alt"
+          d="M -60 730 H 280 L 400 610 H 1040 L 1160 730 H 1500"
+        />
+      </g>
+
+      <!-- Near geometric contour layer -->
+      <g id="layer-near">
+        <path
+          class="contour-base"
+          d="M 140 450 L 340 250 H 1100 L 1300 450 L 1100 650 H 340 Z
+             M 60 320 H 220 L 290 390 V 510 L 220 580 H 60
+             M 1380 320 H 1220 L 1150 390 V 510 L 1220 580 H 1380"
+        />
+        <path
+          class="contour-pulse"
+          d="M 140 450 L 340 250 H 1100 L 1300 450 L 1100 650 H 340 Z"
+        />
+      </g>
+
+      <!-- Cursor-illuminated crisp contour layer (only strokes light up, zero background glow) -->
+      <g mask="url(#cursor-reveal-mask)">
+        <g id="layer-far-reveal">
+          <path
+            class="contour-reveal"
+            d="M -60 170 H 310 L 420 280 H 1020 L 1130 170 H 1500
+               M -60 730 H 280 L 400 610 H 1040 L 1160 730 H 1500
+               M 190 -40 V 940 M 1250 -40 V 940
+               M 420 280 V 610 M 1020 280 V 610
+               M 80 80 H 1360 V 820 H 80 Z
+               M 250 150 H 1190 V 750 H 250 Z"
+          />
+          <circle class="contour-node" cx="310" cy="170" r="2.5" />
+          <circle class="contour-node" cx="420" cy="280" r="2.5" />
+          <circle class="contour-node" cx="1020" cy="280" r="2.5" />
+          <circle class="contour-node" cx="1130" cy="170" r="2.5" />
+          <circle class="contour-node" cx="400" cy="610" r="2.5" />
+          <circle class="contour-node" cx="1040" cy="610" r="2.5" />
+        </g>
+        <g id="layer-near-reveal">
+          <path
+            class="contour-reveal"
+            d="M 140 450 L 340 250 H 1100 L 1300 450 L 1100 650 H 340 Z
+               M 60 320 H 220 L 290 390 V 510 L 220 580 H 60
+               M 1380 320 H 1220 L 1150 390 V 510 L 1220 580 H 1380"
+          />
+          <circle class="contour-node" cx="140" cy="450" r="2.8" />
+          <circle class="contour-node" cx="1300" cy="450" r="2.8" />
+          <circle class="contour-node" cx="340" cy="250" r="2.5" />
+          <circle class="contour-node" cx="1100" cy="250" r="2.5" />
+          <circle class="contour-node" cx="340" cy="650" r="2.5" />
+          <circle class="contour-node" cx="1100" cy="650" r="2.5" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <main class="shell">
+    <header>
+      <a href="./" style="color:inherit;font-size:14px">← К документации</a>
+      <div>
+        <div class="eyebrow">Интерактивные пилоты</div>
+        <h1>РЦ «Империя» и НК «Republic»</h1>
+      </div>
+    </header>
+
+    <section>
+      <div class="section-label">Пилотные проекты</div>
+      <div class="pilot-list">
+        <a class="pilot-card" href="./pilots/floor-map/">
+          <div>
+            <div class="pilot-title">
+              Схема залов и бронирование (1 и 2 этаж)
+            </div>
+            <div class="pilot-desc">
+              Интерактивный чертёж залов «Империя» и «Republic», цветовая индикация времени брони, уведомления оператора и CRM-панель.
+            </div>
+          </div>
+          <span class="btn-open">Открыть пилот</span>
+        </a>
+
+        <div class="pilot-card planned">
+          <div>
+            <div class="pilot-title">
+              Учёт и выплаты сотрудникам
+            </div>
+            <div class="pilot-desc">
+              Пилот учёта смен, ставок и расчёта выплат перед переносом в iiko 9.
+            </div>
+          </div>
+          <span class="badge-soon">В планах</span>
+        </div>
+
+        <div class="pilot-card planned">
+          <div>
+            <div class="pilot-title">
+              Сайт заказов (ресторанный формат)
+            </div>
+            <div class="pilot-desc">
+              Витрина меню, корзина, доставка и самовывоз с интеграцией в iiko.
+            </div>
+          </div>
+          <span class="badge-soon">В планах</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const svg = document.getElementById('bg-contour-svg');
+      const maskSpot = document.getElementById('mask-spot');
+      const layerFar = document.getElementById('layer-far');
+      const layerNear = document.getElementById('layer-near');
+      const layerFarRev = document.getElementById('layer-far-reveal');
+      const layerNearRev = document.getElementById('layer-near-reveal');
+      if (!svg || !maskSpot) return;
+
+      let targetX = 720;
+      let targetY = 450;
+      let curX = 720;
+      let curY = 450;
+      let normX = 0;
+      let normY = 0;
+      let curNormX = 0;
+      let curNormY = 0;
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          const rect = svg.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const rx = (e.clientX - rect.left) / rect.width;
+          const ry = (e.clientY - rect.top) / rect.height;
+          targetX = rx * 1440;
+          targetY = ry * 900;
+          normX = (rx - 0.5) * 2;
+          normY = (ry - 0.5) * 2;
+        },
+        { passive: true }
+      );
+
+      function tick() {
+        curX += (targetX - curX) * 0.1;
+        curY += (targetY - curY) * 0.1;
+        curNormX += (normX - curNormX) * 0.06;
+        curNormY += (normY - curNormY) * 0.06;
+
+        maskSpot.setAttribute('cx', curX.toFixed(1));
+        maskSpot.setAttribute('cy', curY.toFixed(1));
+
+        const farTx = `translate(${(-curNormX * 14).toFixed(2)}, ${(-curNormY * 10).toFixed(2)})`;
+        const nearTx = `translate(${(-curNormX * 28).toFixed(2)}, ${(-curNormY * 20).toFixed(2)})`;
+
+        layerFar.setAttribute('transform', farTx);
+        layerFarRev.setAttribute('transform', farTx);
+        layerNear.setAttribute('transform', nearTx);
+        layerNearRev.setAttribute('transform', nearTx);
+
+        requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    })();
+  </script>
+</body>
+</html>

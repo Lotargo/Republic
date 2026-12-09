@@ -8,7 +8,9 @@
 
 ```text
 Republic/
-├── index.html              # Стартовая страница (навигация по пилотам для GitHub Pages)
+├── index.html              # Шаблон страниц документации
+├── demo.html               # Меню пилотных проектов
+├── site/                   # Сборка статического сайта, поиска и PDF
 ├── README.md               # Описание репозитория и структуры
 ├── ROADMAP.md              # Дорожная карта, список целей, этапы и схемы реализации
 ├── docs/
@@ -39,3 +41,24 @@ npm run dev
 cd pilots/floor-map
 npm run build
 ```
+
+## Сайт Republic
+
+[Документация](https://lotargo.github.io/Republic/) · [Карта API](https://lotargo.github.io/Republic/api.html) · [Демо](https://lotargo.github.io/Republic/demo.html)
+
+При обновлении main GitHub Actions собирает документацию и демо в один каталог `_site` и публикует его на GitHub Pages. Стартовая статья находится в `site/shifts.md`, обзор в `site/overview.md`. Остальные статьи берутся из `docs/iiko`, методы API из `api-catalog.json`. Чтобы добавить демо, добавьте ссылку в `demo.html` и сборку нового пилота в workflow.
+
+Для локальной проверки нужны Node.js 22 и Chrome или Chromium. При необходимости задайте путь к браузеру через `CHROME_PATH`. Запустите из корня репозитория в Bash:
+
+```sh
+npm ci --prefix site
+npm run build --prefix site
+npm run pdf --prefix site
+npm ci --prefix pilots/floor-map
+BASE_PATH=/pilots/floor-map npm run build --prefix pilots/floor-map
+mkdir -p _site/pilots/floor-map
+cp -R pilots/floor-map/out/. _site/pilots/floor-map/
+python3 -m http.server 8080 --directory _site
+```
+
+Откройте [локальную главную](http://localhost:8080/). На GitHub Pages путь к демо включает префикс `/Republic`.

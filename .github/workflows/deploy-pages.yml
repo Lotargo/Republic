@@ -29,7 +29,16 @@ jobs:
         with:
           node-version: "22"
           cache: "npm"
-          cache-dependency-path: "pilots/floor-map/package-lock.json"
+          cache-dependency-path: |
+            pilots/floor-map/package-lock.json
+            site/package-lock.json
+
+      - name: Build documentation, search and PDFs
+        working-directory: site
+        run: |
+          npm ci
+          npm run build
+          npm run pdf
 
       - name: Install floor-map dependencies
         working-directory: pilots/floor-map
@@ -44,7 +53,6 @@ jobs:
       - name: Assemble GitHub Pages bundle
         run: |
           mkdir -p _site/pilots/floor-map
-          cp index.html _site/index.html
           cp -r pilots/floor-map/out/* _site/pilots/floor-map/
           touch _site/.nojekyll
 
