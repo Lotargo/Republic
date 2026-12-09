@@ -1,9 +1,22 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{title}} — Republic</title>
+  <title>{{title}} - Republic</title>
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('republic-theme');
+        if (t !== 'light' && t !== 'dark') {
+          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+        }
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" href="fonts/OpenAISans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/OpenAISans-Semibold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
 </head>
@@ -11,25 +24,45 @@
   <a class="skip" href="#document">К содержанию</a>
   <header>
     <div class="bar">
-      <a class="brand" href="./">Republic</a>
+      <a class="brand" href="./">
+        <span>Republic</span>
+        <span class="brand-sub">Docs</span>
+      </a>
       <nav class="primary" aria-label="Основное меню">{{primary}}</nav>
       <div class="tools">
-        <button id="find" aria-label="Поиск по документации" title="Поиск (Ctrl + K)">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg>
-        </button>
         <a class="pdf" href="pdf/{{slug}}.pdf" download>Скачать PDF</a>
-        <button id="menu" aria-label="Меню разделов" aria-controls="sections" aria-expanded="false">Меню</button>
+        <button id="find" type="button" aria-label="Поиск по документации" title="Поиск (Ctrl + K)">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+        <button id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить светлую / тёмную тему">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button id="menu" type="button" aria-label="Меню разделов" aria-controls="sections" aria-expanded="false">Меню</button>
       </div>
     </div>
-    <nav class="tabs" aria-label="Темы">{{tabs}}</nav>
+    <div class="tabs-wrap">
+      <nav class="tabs" aria-label="Темы">{{tabs}}</nav>
+    </div>
   </header>
   <main>
     <nav id="sections" aria-label="Разделы">{{sections}}</nav>
     <article id="document">{{article}}</article>
-    <nav class="toc" aria-label="На странице">{{toc}}</nav>
+    <aside class="toc-col" aria-label="На странице">
+      <nav class="toc">{{toc}}</nav>
+      <button id="copy-page" type="button" class="copy-page-btn" aria-label="Скопировать текст страницы">
+        <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <svg class="check-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <span class="copy-label">Копировать</span>
+      </button>
+    </aside>
   </main>
   <dialog aria-label="Поиск по документации">
-    <form method="dialog"><input type="search" aria-label="Поиск" placeholder="Найти раздел или метод API" autofocus><button>Закрыть</button></form>
+    <form method="dialog">
+      <svg class="search-dialog-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" aria-label="Поиск" placeholder="Найти раздел или метод API..." autofocus>
+      <button type="submit" class="dialog-close">Esc</button>
+    </form>
     <div id="results"></div>
   </dialog>
 </body>
