@@ -44,9 +44,9 @@ npm run build
 
 ## Сайт Republic
 
-[Документация](https://lotargo.github.io/Republic/) · [Карта API](https://lotargo.github.io/Republic/api.html) · [Демо](https://lotargo.github.io/Republic/demo.html)
+[Предложение](https://lotargo.github.io/Republic/) · [Дорожная карта](https://lotargo.github.io/Republic/roadmap.html) · [Инженерия](https://lotargo.github.io/Republic/spec.html) · [Карта API](https://lotargo.github.io/Republic/api.html) · [Пилоты](https://lotargo.github.io/Republic/demo.html)
 
-При обновлении main GitHub Actions собирает документацию и демо в один каталог `_site` и публикует его на GitHub Pages. Стартовая статья находится в `site/shifts.md`, обзор в `site/overview.md`. Остальные статьи берутся из `docs/iiko`, методы API из `api-catalog.json`. Чтобы добавить демо, добавьте ссылку в `demo.html` и сборку нового пилота в workflow.
+При обновлении `main` GitHub Actions собирает портал предложения, инженерную документацию и интерактивные пилоты в один каталог `_site` и публикует его на GitHub Pages. Главная страница предложения собирается из `site/overview.md`, дорожная карта из `ROADMAP.md`, тематические и инженерные разделы из `docs/iiko`, справочник API из `api-catalog.json`. Чтобы добавить новый пилот, добавьте карточку в `demo.html` и шаг сборки в workflow.
 
 Для локальной проверки нужны Node.js 22 и Chrome или Chromium. При необходимости задайте путь к браузеру через `CHROME_PATH`. Запустите из корня репозитория в Bash:
 
