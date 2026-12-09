@@ -904,14 +904,11 @@ dialog input::placeholder {
   .toc-col {
     display: none;
   }
-  .bar {
-    grid-template-columns: auto 1fr auto;
-  }
 }
 
-@media (max-width: 840px) {
+@media (max-width: 1080px) {
   :root {
-    --head: 138px;
+    --head: 139px;
   }
   .bar {
     height: auto;
@@ -937,9 +934,11 @@ dialog input::placeholder {
   }
   .tabs {
     justify-content: flex-start;
-    height: 44px;
     gap: 20px;
   }
+}
+
+@media (max-width: 840px) {
   .pdf {
     padding: 0 12px;
     font-size: 12.5px;
@@ -948,6 +947,8 @@ dialog input::placeholder {
   #menu {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: 80px;
   }
   main {
     display: block;
@@ -987,6 +988,25 @@ dialog input::placeholder {
   }
   td:has(code) {
     min-width: 13em;
+  }
+}
+
+@media (max-width: 424px) {
+  .pdf-action {
+    display: none;
+  }
+}
+
+@media (max-width: 374px) {
+  .pdf {
+    margin-right: 0;
+    padding: 0 8px;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand-sub {
+    display: none;
   }
 }
 
