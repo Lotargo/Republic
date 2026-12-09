@@ -18,7 +18,7 @@ if (existsSync('images')) {
 }
 
 for (const file of [
-  'theme.css', 'theme.js', 'style.css', 'app.js', '../demo.html',
+  'theme.css', 'theme.js', 'style.css', 'app.js',
   docs + 'api-catalog.json', docs + 'floor-resource-map.csv'
 ]) {
   copyFileSync(file, out + file.split('/').pop());
@@ -146,14 +146,10 @@ ${catalog.entries.filter(e => examples[e.id]).map(e => `| <span class="http-badg
 
 [Полный справочник API и ограничений](reference.html) · [Архитектурная спецификация](spec.html) · [Скачать JSON-каталог методов](api-catalog.json)`;
 
-const primary = {
-  index: 'Предложение',
-  roadmap: 'Дорожная карта',
-  kitchen: 'Сайт заказов',
-  spec: 'Инженерия',
-  api: 'Карта API',
-  demo: 'Пилоты'
-};
+const primaryGroups = [
+  { index: 'Предложение', roadmap: 'Дорожная карта', kitchen: 'Сайт заказов' },
+  { spec: 'Инженерия', api: 'Карта API', demo: 'Пилоты' }
+];
 
 const businessTabs = {
   index: 'Обзор',
@@ -269,10 +265,14 @@ const toHref = id => {
 };
 const link = (id, name, active) => `<a href="${toHref(id)}"${id === active ? ' aria-current="page"' : ''}>${name}</a>`;
 const links = (items, active) => Object.entries(items).map(([id, label]) => link(id, label, active)).join('');
+const primaryNav = active => primaryGroups
+  .map(group => `<span class="primary-group">${links(group, active)}</span>`).join('');
 const plain = html => html.replace(/<[^>]*>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const repo = 'https://github.com/Lotargo/Republic/blob/main/';
 
 const engSlugs = new Set(['spec', 'automation', 'sources']);
+
+write('demo.html', read('../demo.html').replace('{{primary}}', primaryNav('demo')));
 
 for (const [slug, source] of Object.entries(pages)) {
   const isApi = slug.startsWith('api') || slug === 'reference';
@@ -322,7 +322,7 @@ for (const [slug, source] of Object.entries(pages)) {
     title: esc(title),
     slug,
     article,
-    primary: links(primary, activePrimary),
+    primary: primaryNav(activePrimary),
     tabs: links(tabsMap, activeTab),
     sections: Object.entries(menu).map(([heading, items]) => `<h3>${heading}</h3>${links(items, currentSidebarSlug)}`).join(''),
     toc: headings.map((label, i) => link('#s' + (i + 1), esc(label), '#s1')).join('')

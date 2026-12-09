@@ -53,6 +53,21 @@ function highlight() {
 }
 addEventListener('scroll', highlight, { passive: true });
 highlight();
+
+// Keep the active group in view on direct visits and after a phone rotation.
+const primary = select('.primary');
+const activeLink = primary?.querySelector('[aria-current]');
+const activeGroup = activeLink?.closest('.primary-group');
+if (activeGroup) {
+  const observer = new ResizeObserver(() => {
+    if (primary.scrollWidth <= primary.clientWidth) return;
+    const target = activeGroup.offsetWidth <= primary.clientWidth ? activeGroup : activeLink;
+    primary.scrollLeft += target.getBoundingClientRect().left - primary.getBoundingClientRect().left;
+  });
+  observer.observe(primary);
+  observer.observe(activeGroup);
+}
+
 select('.tabs [aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
 
 // Search dialog
