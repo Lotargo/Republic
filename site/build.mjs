@@ -17,7 +17,10 @@ if (existsSync('images')) {
   }
 }
 
-for (const file of ['style.css', 'app.js', '../demo.html', docs + 'api-catalog.json', docs + 'floor-resource-map.csv']) {
+for (const file of [
+  'theme.css', 'theme.js', 'style.css', 'app.js', '../demo.html',
+  docs + 'api-catalog.json', docs + 'floor-resource-map.csv'
+]) {
   copyFileSync(file, out + file.split('/').pop());
 }
 
@@ -25,25 +28,9 @@ for (const fontFile of readdirSync('fonts')) {
   if (fontFile.endsWith('.woff2')) copyFileSync('fonts/' + fontFile, outFonts + fontFile);
 }
 
-const interDir = 'node_modules/@fontsource-variable/inter/';
-for (const file of [
-  'inter-cyrillic-wght-normal.woff2',
-  'inter-cyrillic-wght-italic.woff2',
-  'inter-cyrillic-ext-wght-normal.woff2',
-  'inter-latin-wght-normal.woff2'
-]) {
-  copyFileSync(interDir + 'files/' + file, outFonts + file);
+for (const file of ['inter-license.txt', 'mono-license.txt']) {
+  copyFileSync('fonts/' + file, out + file);
 }
-copyFileSync(interDir + 'LICENSE', out + 'inter-license.txt');
-
-const monoDir = 'node_modules/@fontsource-variable/jetbrains-mono/';
-for (const file of [
-  'jetbrains-mono-latin-wght-normal.woff2',
-  'jetbrains-mono-cyrillic-wght-normal.woff2'
-]) {
-  copyFileSync(monoDir + 'files/' + file, outFonts + file);
-}
-copyFileSync(monoDir + 'LICENSE', out + 'mono-license.txt');
 
 const template = read('../index.html');
 const catalog = JSON.parse(read(docs + 'api-catalog.json'));

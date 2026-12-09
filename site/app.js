@@ -14,28 +14,6 @@ if (menu && sidebar) {
   sidebar.onclick = () => toggleMenu(false);
 }
 
-// Theme switcher (dark / light)
-const themeBtn = select('#theme-toggle');
-function applyTheme(theme) {
-  document.documentElement.dataset.theme = theme;
-  try {
-    localStorage.setItem('republic-theme', theme);
-  } catch {}
-  if (themeBtn) {
-    const label = theme === 'dark' ? 'Включить светлую тему' : 'Включить тёмную тему';
-    themeBtn.setAttribute('aria-label', label);
-    themeBtn.title = label;
-  }
-}
-
-if (themeBtn) {
-  applyTheme(document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
-  themeBtn.onclick = () => {
-    const current = document.documentElement.dataset.theme === 'light' ? 'light' : 'dark';
-    applyTheme(current === 'dark' ? 'light' : 'dark');
-  };
-}
-
 // Copy Page button
 const copyBtn = select('#copy-page');
 if (copyBtn) {

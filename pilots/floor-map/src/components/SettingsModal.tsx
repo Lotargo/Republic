@@ -52,7 +52,7 @@ export function SettingsModal({ open, settings, onChange, onClose }: SettingsMod
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal">
+      <div className="modal panel">
         <div className="modal-head">
           <div>
             <div className="detail-zone">Параметры оператора</div>
@@ -138,7 +138,7 @@ export function SettingsModal({ open, settings, onChange, onClose }: SettingsMod
               </button>
             </div>
 
-            <button type="button" className="btn btn-solid" onClick={onClose}>
+            <button type="button" className="btn pill" onClick={onClose}>
               Готово
             </button>
           </div>

@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from 'react';
 import { FLOORS, type Booking, type FloorDef, type TableDef } from '@/data/floorData';
-import { formatDuration, formatMinutes, getTableStatus, type TableStatus } from '@/lib/bookingStatus';
+import { formatDuration, formatMinutes, getTableStatus, statusTextColor, type TableStatus } from '@/lib/bookingStatus';
 
 interface AdminCrmViewProps {
   bookings: Record<string, Booking>;
@@ -97,7 +97,7 @@ export function AdminCrmView({
   }, [allRows, floorFilter, statusFilter, search]);
 
   return (
-    <section className="crm-shell">
+    <section className="crm-shell panel">
       {/* KPI Cards */}
       <div className="crm-kpis">
         <div className="crm-kpi">
@@ -116,7 +116,7 @@ export function AdminCrmView({
         </div>
         <div className="crm-kpi">
           <span className="crm-kpi-label">Уточнить продление (&le;{notifyBeforeMin}м)</span>
-          <strong className="crm-kpi-val" style={{ color: kpis.notifyCount > 0 ? '#eab308' : undefined }}>
+          <strong className="crm-kpi-val" data-attention={kpis.notifyCount > 0 || undefined}>
             {kpis.notifyCount}
           </strong>
         </div>
@@ -212,7 +212,7 @@ export function AdminCrmView({
                     <td>
                       <span
                         className="crm-badge"
-                        style={{ borderColor: status.borderColor, color: status.borderColor }}
+                        style={{ borderColor: status.borderColor, color: statusTextColor(status) }}
                       >
                         {status.label}
                       </span>
@@ -232,7 +232,7 @@ export function AdminCrmView({
                     <td className="crm-mono">
                       {isBusy && b ? `${formatMinutes(b.startMin)} - ${formatMinutes(b.endMin)}` : '-'}
                     </td>
-                    <td className="crm-mono" style={{ color: isBusy ? status.borderColor : undefined }}>
+                    <td className="crm-mono" style={{ color: isBusy ? statusTextColor(status) : undefined }}>
                       {status.status === 'occupied'
                         ? formatDuration(status.remainingMin)
                         : status.status === 'upcoming'
@@ -272,7 +272,7 @@ export function AdminCrmView({
                         ) : (
                           <button
                             type="button"
-                            className="btn btn-xs btn-solid"
+                            className="btn btn-xs pill"
                             onClick={() => onOpenTable(floor.id, table.id)}
                           >
                             Забронировать

@@ -6,7 +6,8 @@ import {
   formatDuration,
   formatMinutes,
   getTableStatus,
-  parseTimeInput
+  parseTimeInput,
+  statusTextColor
 } from '@/lib/bookingStatus';
 
 interface BookingModalProps {
@@ -107,7 +108,7 @@ export function BookingModal({
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="modal">
+      <div className="modal panel">
         <div className="modal-head">
           <div>
             <div className="detail-zone">{table.zone}</div>
@@ -116,7 +117,7 @@ export function BookingModal({
           <div className="modal-head-right">
             <span
               className="status-tag"
-              style={{ borderColor: st.borderColor, color: st.borderColor }}
+              style={{ borderColor: st.borderColor, color: statusTextColor(st) }}
             >
               {st.label}
             </span>
@@ -151,7 +152,7 @@ export function BookingModal({
                   <span>
                     {formatMinutes(st.booking.startMin)} - {formatMinutes(st.booking.endMin)}
                   </span>
-                  <strong style={{ color: st.borderColor }}>
+                  <strong style={{ color: statusTextColor(st) }}>
                     {st.status === 'occupied'
                       ? `Ост. ${formatDuration(st.remainingMin)}`
                       : `Через ${formatDuration(st.remainingMin)}`}
@@ -209,7 +210,7 @@ export function BookingModal({
                 </button>
                 <button
                   type="button"
-                  className="btn btn-solid"
+                  className="btn pill"
                   onClick={() => onRelease(table.id)}
                 >
                   Освободить стол
@@ -316,7 +317,7 @@ export function BookingModal({
               </div>
 
               <div className="btn-grid">
-                <button type="submit" className="btn btn-solid">
+                <button type="submit" className="btn pill">
                   {isEditing ? 'Сохранить' : 'Забронировать'}
                 </button>
                 {isEditing ? (

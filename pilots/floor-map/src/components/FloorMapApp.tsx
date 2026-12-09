@@ -9,7 +9,7 @@ import {
   type FloorDef,
   type TableDef
 } from '@/data/floorData';
-import { formatDuration, formatMinutes, getTableStatus, type TableStatus } from '@/lib/bookingStatus';
+import { formatDuration, formatMinutes, getTableStatus, statusTextColor, type TableStatus } from '@/lib/bookingStatus';
 import { playNotifyChime } from '@/lib/sound';
 import { FloorSvg } from '@/components/FloorSvg';
 import { BookingModal } from '@/components/BookingModal';
@@ -41,7 +41,7 @@ interface OperatorAlert {
   status: TableStatus;
 }
 
-export function FloorMapApp() {
+export function FloorMapApp({ pilotsHref }: { pilotsHref?: string }) {
   const [viewMode, setViewMode] = useState<ViewMode>('map');
   const [floorId, setFloorId] = useState<string>(FLOORS[0].id);
   const [bookings, setBookings] = useState<Record<string, Booking>>(() => createDemoBookings());
@@ -221,8 +221,33 @@ export function FloorMapApp() {
 
   return (
     <div className="app">
-      {/* Compact Topbar with Floor/CRM Switcher & 1-min Chronology */}
-      <header className="topbar">
+      <header className="site-header app-header">
+        <div className="bar">
+          <a className="brand" href={pilotsHref}>
+            <span>Republic</span>
+            <span className="brand-sub">Пилоты</span>
+          </a>
+          <h1>Схема залов и бронирование</h1>
+          <button
+            id="theme-toggle"
+            className="header-icon"
+            type="button"
+            aria-label="Переключить тему"
+            title="Переключить тему"
+            suppressHydrationWarning
+          >
+            <svg className="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+            </svg>
+            <svg className="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <div className="topbar">
         <div className="topbar-left">
           <nav className="floor-tabs" role="tablist" aria-label="Навигация">
             {FLOORS.map((f) => {
@@ -307,7 +332,7 @@ export function FloorMapApp() {
           </button>
           <button
             type="button"
-            className={`btn btn-xs${isPlaying ? ' playing' : ''}`}
+            className={`btn btn-xs${isPlaying ? ' pill' : ''}`}
             onClick={() => setIsPlaying((p) => !p)}
             title={isPlaying ? 'Пауза' : 'Запустить симуляцию времени'}
           >
@@ -364,13 +389,13 @@ export function FloorMapApp() {
             </button>
           )}
         </div>
-      </header>
+      </div>
 
       {/* Main Workspace: Either Floor Blueprint + Sidebar OR Admin CRM Panel */}
       <main className="workspace">
         {viewMode === 'map' ? (
           <>
-            <div className="blueprint-frame">
+            <div className="blueprint-frame panel">
               <FloorSvg
                 floor={currentFloor}
                 bookings={bookings}
@@ -412,7 +437,7 @@ export function FloorMapApp() {
               return (
                 <div
                   key={alert.alertKey}
-                  className="alert-card"
+                  className="alert-card panel"
                   style={{ borderLeftColor: alert.status.borderColor }}
                 >
                   <div className="alert-top">
@@ -423,7 +448,7 @@ export function FloorMapApp() {
                   </div>
                   <p className="alert-text">
                     Гость: <strong>{b.guestName}</strong> · осталось{' '}
-                    <strong style={{ color: alert.status.borderColor }}>
+                    <strong style={{ color: statusTextColor(alert.status) }}>
                       {formatDuration(alert.status.remainingMin)}
                     </strong>{' '}
                     (до {formatMinutes(b.endMin)}). Спросите, будет ли продлевать бронь.
@@ -431,7 +456,7 @@ export function FloorMapApp() {
                   <div className="alert-actions">
                     <button
                       type="button"
-                      className="btn btn-xs btn-solid"
+                      className="btn btn-xs pill"
                       onClick={() => handleExtendBooking(alert.table.id, 30)}
                     >
                       +30 мин

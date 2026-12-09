@@ -2,7 +2,7 @@
 
 import React from 'react';
 import type { TableDef } from '@/data/floorData';
-import { formatDuration, formatMinutes, type TableStatus } from '@/lib/bookingStatus';
+import { formatDuration, formatMinutes, statusTextColor, type TableStatus } from '@/lib/bookingStatus';
 
 export interface ActiveBookingItem {
   table: TableDef;
@@ -27,7 +27,7 @@ export function BookingsSidebar({
   onHoverTable
 }: BookingsSidebarProps) {
   return (
-    <aside className={`sidebar${open ? '' : ' collapsed'}`} aria-hidden={!open}>
+    <aside className={`sidebar panel${open ? '' : ' collapsed'}`} aria-hidden={!open}>
       <div className="sidebar-inner">
         <div className="sidebar-header">
           <div className="sidebar-title-wrap">
@@ -77,7 +77,7 @@ export function BookingsSidebar({
                     <span>
                       {b.guestName} ({b.guests} чел.)
                     </span>
-                    <strong style={{ color: status.borderColor }}>{rightLabel}</strong>
+                    <strong style={{ color: statusTextColor(status) }}>{rightLabel}</strong>
                   </div>
                 </div>
               );

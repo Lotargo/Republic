@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import type { Booking, FloorDef, TableDef } from '@/data/floorData';
-import { formatDuration, formatMinutes, getTableStatus, type TableStatus } from '@/lib/bookingStatus';
+import { formatDuration, formatMinutes, getTableStatus, statusTextColor, type TableStatus } from '@/lib/bookingStatus';
 
 interface FloorSvgProps {
   floor: FloorDef;
@@ -57,7 +57,7 @@ function Furniture({ table }: { table: TableDef }) {
       <path
         d={d}
         fill="none"
-        stroke="#1f2937"
+        stroke="var(--bg-nav-active)"
         strokeWidth={7}
         strokeLinecap="square"
         strokeLinejoin="miter"
@@ -196,7 +196,7 @@ export function FloorSvg({
       >
         <defs>
           <pattern id="draft-grid" width={25} height={25} patternUnits="userSpaceOnUse">
-            <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#eceff3" strokeWidth={1} />
+            <path d="M 25 0 L 0 0 0 25" fill="none" stroke="var(--border-subtle)" strokeWidth={1} />
           </pattern>
         </defs>
 
@@ -245,7 +245,7 @@ export function FloorSvg({
           {floor.name}
         </text>
 
-        {/* Interactive Tables (Light fill #ffffff, status color ONLY in border) */}
+        {/* Interactive tables */}
         {floor.tables.map((t) => {
           const st = getTableStatus(bookings[t.id], simTimeMin, notifyBeforeMin);
           const cx = t.type === 'round' ? t.x : t.x + (t.w ?? 0) / 2;
@@ -289,7 +289,6 @@ export function FloorSvg({
                     cx={t.x}
                     cy={t.y}
                     r={t.r}
-                    fill="#ffffff"
                     stroke={st.borderColor}
                     strokeWidth={isSelected || isHovered ? 4.2 : 3.2}
                     className="table-shape"
@@ -314,7 +313,6 @@ export function FloorSvg({
                     y={t.y}
                     width={t.w}
                     height={t.h}
-                    fill="#ffffff"
                     stroke={st.borderColor}
                     strokeWidth={isSelected || isHovered ? 4.2 : 3.2}
                     className="table-shape"
@@ -363,7 +361,7 @@ export function FloorSvg({
                   x={cx}
                   y={cy + (isCompact ? 6.5 : 8)}
                   className={`table-time-text${isCompact ? ' compact' : ''}`}
-                  fill={st.borderColor}
+                  fill={statusTextColor(st)}
                 >
                   {timeLabel}
                 </text>
@@ -379,7 +377,7 @@ export function FloorSvg({
           <br />
           {hoverInfo.status.status === 'occupied' && hoverInfo.status.booking ? (
             <>
-              <span style={{ color: hoverInfo.status.borderColor, fontWeight: 700 }}>
+              <span style={{ color: statusTextColor(hoverInfo.status), fontWeight: 700 }}>
                 {hoverInfo.status.label}
               </span>{' '}
               · {hoverInfo.status.booking.guestName}
@@ -393,7 +391,7 @@ export function FloorSvg({
               <strong>{hoverInfo.status.label}</strong> · {hoverInfo.status.booking.guestName}
             </>
           ) : (
-            <span style={{ color: '#22c55e', fontWeight: 700 }}>Свободно</span>
+            <strong style={{ color: statusTextColor(hoverInfo.status) }}>Свободно</strong>
           )}
         </div>
       )}

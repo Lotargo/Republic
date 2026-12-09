@@ -4,155 +4,16 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Интерактивные пилоты - Republic</title>
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('republic-theme');
-        if (t !== 'light' && t !== 'dark') {
-          t = window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-        }
-        document.documentElement.dataset.theme = t;
-      } catch (e) {}
-    })();
-  </script>
+  <script src="theme.js"></script>
   <link rel="preload" href="fonts/OpenAISans-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/OpenAISans-Semibold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="theme.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="app.js"></script>
-  <style>
-    .demo-shell {
-      max-width: 960px;
-      margin: 0 auto;
-      padding: 44px var(--pad) 96px;
-    }
-
-    .demo-header {
-      margin-bottom: 36px;
-    }
-
-    .demo-eyebrow {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--text-muted);
-      margin-bottom: 10px;
-    }
-
-    .demo-header h1 {
-      font-size: 32px;
-      line-height: 1.25;
-      font-weight: 600;
-      letter-spacing: -0.025em;
-      color: var(--text-bright);
-      margin: 0 0 10px;
-    }
-
-    .demo-lead {
-      font-size: 18px;
-      line-height: 1.55;
-      color: var(--text-secondary);
-      margin: 0;
-      max-width: 680px;
-    }
-
-    .pilot-grid {
-      display: grid;
-      gap: 14px;
-    }
-
-    .pilot-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 20px 22px;
-      border-radius: 14px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
-    }
-
-    a.pilot-card:hover {
-      border-color: var(--border-outline);
-      background: var(--bg-elevated);
-      transform: translateY(-1px);
-    }
-
-    .pilot-card.planned {
-      opacity: 0.6;
-    }
-
-    .pilot-meta {
-      min-width: 0;
-    }
-
-    .pilot-title {
-      font-size: 16px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      color: var(--text-strong);
-      margin-bottom: 4px;
-    }
-
-    .pilot-desc {
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--text-secondary);
-    }
-
-    .pilot-cta {
-      flex-shrink: 0;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      height: 34px;
-      padding: 0 16px;
-      border-radius: 9999px;
-      background: var(--pill-bg);
-      color: var(--pill-fg);
-      font-size: 13.5px;
-      font-weight: 500;
-      white-space: nowrap;
-      transition: background-color 0.14s ease;
-    }
-
-    a.pilot-card:hover .pilot-cta {
-      background: var(--pill-hover);
-    }
-
-    .pilot-badge {
-      flex-shrink: 0;
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
-      padding: 5px 11px;
-      border-radius: 9999px;
-      border: 1px solid var(--border-subtle);
-      white-space: nowrap;
-    }
-
-    @media (max-width: 640px) {
-      .demo-shell {
-        padding-top: 28px;
-      }
-      .demo-header h1 {
-        font-size: 26px;
-      }
-      .pilot-card {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .pilot-cta {
-        width: 100%;
-        justify-content: center;
-      }
-    }
-  </style>
 </head>
 <body>
   <a class="skip" href="#demo-main">К списку пилотов</a>
-  <header>
+  <header class="site-header">
     <div class="bar">
       <a class="brand" href="./">
         <span>Republic</span>
@@ -167,11 +28,11 @@
         <a href="demo.html" aria-current="page">Пилоты</a>
       </nav>
       <div class="tools">
-        <a class="pdf" href="index.html">К предложению</a>
-        <button id="find" type="button" aria-label="Поиск по документации" title="Поиск (Ctrl + K)">
+        <a class="pdf pill" href="index.html">К предложению</a>
+        <button id="find" class="header-icon" type="button" aria-label="Поиск по документации" title="Поиск (Ctrl + K)">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         </button>
-        <button id="theme-toggle" type="button" aria-label="Переключить тему" title="Переключить светлую / тёмную тему">
+        <button id="theme-toggle" class="header-icon" type="button" aria-label="Переключить тему" title="Переключить светлую / тёмную тему">
           <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
           <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
@@ -190,47 +51,42 @@
     </div>
   </header>
 
-  <section id="demo-main" class="demo-shell">
-    <div class="demo-header">
-      <div class="demo-eyebrow">Интерактивные пилоты</div>
-      <h1>РЦ «Империя» и НК «Republic»</h1>
-      <p class="demo-lead">
-        Рабочие прототипы интерфейсов автоматизации двух площадок перед подключением к iiko 9.
-      </p>
-    </div>
+  <main id="demo-main" class="demo-shell">
+    <h1>Интерактивные пилоты</h1>
+    <p class="demo-lead">Рабочие прототипы для РЦ «Империя» и НК «Republic» перед подключением к iiko 9.</p>
 
     <div class="pilot-grid">
-      <a class="pilot-card" href="./pilots/floor-map/">
+      <a class="pilot-card panel" href="./pilots/floor-map/">
         <div class="pilot-meta">
-          <div class="pilot-title">Схема залов и бронирование (1 и 2 этаж)</div>
-          <div class="pilot-desc">
+          <h2 class="pilot-title">Схема залов и бронирование (1 и 2 этаж)</h2>
+          <p class="pilot-desc">
             Интерактивный чертёж залов «Империя» и «Republic», цветовая индикация времени брони, уведомления оператора и CRM-панель.
-          </div>
+          </p>
         </div>
-        <span class="pilot-cta">Открыть пилот ↗</span>
+        <span class="pilot-cta pill">Открыть пилот →</span>
       </a>
 
-      <div class="pilot-card planned">
+      <div class="pilot-card panel">
         <div class="pilot-meta">
-          <div class="pilot-title">Учёт и выплаты сотрудникам</div>
-          <div class="pilot-desc">
+          <h2 class="pilot-title">Учёт и выплаты сотрудникам</h2>
+          <p class="pilot-desc">
             Пилот учёта смен, ставок и расчёта выплат перед переносом в iiko 9.
-          </div>
+          </p>
         </div>
         <span class="pilot-badge">В планах</span>
       </div>
 
-      <div class="pilot-card planned">
+      <div class="pilot-card panel">
         <div class="pilot-meta">
-          <div class="pilot-title">Отдельный проект: собственная платформа онлайн-заказов</div>
-          <div class="pilot-desc">
+          <h2 class="pilot-title">Собственная платформа онлайн-заказов</h2>
+          <p class="pilot-desc">
             Современный сайт заказов из ресторана на замену Fudstor с прямой связкой в кухню iiko и архитектурой под собственный агрегатор / SaaS.
-          </div>
+          </p>
         </div>
         <span class="pilot-badge">Отдельный трек</span>
       </div>
     </div>
-  </section>
+  </main>
 
   <dialog aria-label="Поиск по документации">
     <form method="dialog">

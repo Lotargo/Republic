@@ -38,7 +38,11 @@ export function formatDuration(mins: number): string {
   return `${h} ч ${m} мин`;
 }
 
-// Color logic: tables stay light (#ffffff), ONLY border carries the status color.
+export function statusTextColor(status: TableStatus): string {
+  return `color-mix(in srgb, ${status.borderColor} 45%, var(--text-strong))`;
+}
+
+// Table borders indicate booking status.
 // Free -> crisp green (#16a34a)
 // Occupied -> smooth HSL border gradient from red (hue 0) -> orange -> yellow -> green (hue 120)
 export function getTableStatus(
@@ -61,7 +65,7 @@ export function getTableStatus(
   if (nowMin < booking.startMin) {
     return {
       status: 'upcoming',
-      borderColor: '#374151',
+      borderColor: 'var(--text-muted)',
       label: `Бронь с ${formatMinutes(booking.startMin)}`,
       remainingMin: booking.startMin - nowMin,
       ratioRemaining: 1,
