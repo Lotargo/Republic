@@ -1,0 +1,5 @@
+# Preserve exported artwork and the contents of the print kits on checkout.
+design/Imperia-Billiards/** -text
+output/** -text
+design/Imperia-Billiards/**/*.pdf binary
+output/**/*.pdf binary

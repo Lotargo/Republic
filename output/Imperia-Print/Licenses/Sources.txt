@@ -1,0 +1,12 @@
+﻿Гарнитуры
+Golos Text · https://github.com/google/fonts/tree/main/ofl/golostext
+Oswald · https://github.com/google/fonts/tree/main/ofl/oswald
+Cormorant Garamond · https://github.com/google/fonts/tree/main/ofl/cormorantgaramond
+Prata · https://github.com/google/fonts/tree/main/ofl/prata
+
+Файлы начертаний Golos Text, Oswald и Cormorant Garamond подготовлены из вариативных шрифтов с помощью fontTools. Prata Regular прилагается без изменений. Условия распространения указаны в лицензиях SIL Open Font License 1.1.
+
+Корона в зелёном макете
+Tabler Icons, Crown Filled. Изменены размер и цвет.
+https://github.com/tabler/tabler-icons/blob/main/icons/filled/crown.svg
+Лицензия MIT приложена.

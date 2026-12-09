@@ -1,0 +1,628 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="216mm" height="303mm" viewBox="0 0 612.2834646 858.8976378" version="1.1">
+  <defs>
+    <radialGradient id="radial-gradient-1" cx="297.6378" cy="78" r="625" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#221f1a"/>
+      <stop offset="0.28" stop-color="#151512"/>
+      <stop offset="0.58" stop-color="#101011"/>
+      <stop offset="0.87" stop-color="#0e0e0f"/>
+      <stop offset="1" stop-color="#0c0c0e"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-1" x1="33.5" y1="15" x2="561.77559" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-2" x1="33.5" y1="826.88976" x2="561.77559" y2="826.88976" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="15" y1="33.5" x2="15" y2="808.38976" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="580.27559" y1="33.5" x2="580.27559" y2="808.38976" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-5" x1="55" y1="20.1" x2="540.27559" y2="20.1" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-6" x1="55" y1="821.78976" x2="540.27559" y2="821.78976" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-7" x1="20.1" y1="55" x2="20.1" y2="786.88976" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-8" x1="575.17559" y1="55" x2="575.17559" y2="786.88976" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-9" x1="211.6378" y1="63.75" x2="77.6378" y2="63.75" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-10" x1="199.1378" y1="67" x2="96.6378" y2="67" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-11" x1="186.6378" y1="70.25" x2="115.6378" y2="70.25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-12" x1="383.6378" y1="63.75" x2="517.6378" y2="63.75" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-13" x1="396.1378" y1="67" x2="498.6378" y2="67" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-14" x1="408.6378" y1="70.25" x2="479.6378" y2="70.25" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-15" x1="218.08562" y1="86.98629" x2="375.26271" y2="47.54819" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b0813b"/>
+      <stop offset="0.23" stop-color="#f0ce84"/>
+      <stop offset="0.36" stop-color="#ffe9b2"/>
+      <stop offset="0.53" stop-color="#bf934e"/>
+      <stop offset="0.73" stop-color="#edc576"/>
+      <stop offset="0.9" stop-color="#ffe4a0"/>
+      <stop offset="1" stop-color="#b68845"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-16" x1="376.12102" y1="90.84081" x2="221.08184" y2="43.69367" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b0813b"/>
+      <stop offset="0.23" stop-color="#f0ce84"/>
+      <stop offset="0.36" stop-color="#ffe9b2"/>
+      <stop offset="0.53" stop-color="#bf934e"/>
+      <stop offset="0.73" stop-color="#edc576"/>
+      <stop offset="0.9" stop-color="#ffe4a0"/>
+      <stop offset="1" stop-color="#b68845"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-17" x1="280.8513" y1="57.975" x2="310.6338" y2="79.0935" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b0813b"/>
+      <stop offset="0.23" stop-color="#f0ce84"/>
+      <stop offset="0.36" stop-color="#ffe9b2"/>
+      <stop offset="0.53" stop-color="#bf934e"/>
+      <stop offset="0.73" stop-color="#edc576"/>
+      <stop offset="0.9" stop-color="#ffe4a0"/>
+      <stop offset="1" stop-color="#b68845"/>
+    </linearGradient>
+    <radialGradient id="radial-gradient-2" cx="291.8618" cy="55.448" r="28.88" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#625f55"/>
+      <stop offset="0.29" stop-color="#282826"/>
+      <stop offset="0.53" stop-color="#121212"/>
+      <stop offset="0.79" stop-color="#050506"/>
+      <stop offset="1" stop-color="#25231e"/>
+    </radialGradient>
+    <linearGradient id="linear-gradient-18" x1="290.4178" y1="57.975" x2="304.4968" y2="73.859" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffecbc"/>
+      <stop offset="0.54" stop-color="#efd196"/>
+      <stop offset="1" stop-color="#bd8b45"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-19" x1="280.6378" y1="31.9" x2="314.6378" y2="45.9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#b0813b"/>
+      <stop offset="0.23" stop-color="#f0ce84"/>
+      <stop offset="0.36" stop-color="#ffe9b2"/>
+      <stop offset="0.53" stop-color="#bf934e"/>
+      <stop offset="0.73" stop-color="#edc576"/>
+      <stop offset="0.9" stop-color="#ffe4a0"/>
+      <stop offset="1" stop-color="#b68845"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-20" x1="-235.6378" y1="-29.4" x2="239.3622" y2="-8.4" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#c29350"/>
+      <stop offset="0.18" stop-color="#e6bb77"/>
+      <stop offset="0.38" stop-color="#f8e4ae"/>
+      <stop offset="0.6" stop-color="#dfb974"/>
+      <stop offset="0.82" stop-color="#f1d295"/>
+      <stop offset="1" stop-color="#c69655"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-21" x1="172.6378" y1="177" x2="56.6378" y2="177" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-22" x1="422.6378" y1="177" x2="538.6378" y2="177" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-23" x1="297.6378" y1="215" x2="297.6378" y2="418" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#846339"/>
+      <stop offset="0.5" stop-color="#b5925e"/>
+      <stop offset="1" stop-color="#846339"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-24" x1="297.6378" y1="444" x2="297.6378" y2="653" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#846339"/>
+      <stop offset="0.5" stop-color="#b5925e"/>
+      <stop offset="1" stop-color="#846339"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-25" x1="41.55" y1="211.27" x2="63.55" y2="224.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-26" x1="41.55" y1="313.27" x2="63.55" y2="326.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-27" x1="41.55" y1="400.27" x2="63.55" y2="413.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-28" x1="41.55" y1="487.27" x2="63.55" y2="500.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-29" x1="41.55" y1="589.27" x2="63.55" y2="602.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-30" x1="317.4378" y1="211.27" x2="339.4378" y2="224.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-31" x1="317.4378" y1="313.27" x2="339.4378" y2="326.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-32" x1="317.4378" y1="400.27" x2="339.4378" y2="413.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-33" x1="317.4378" y1="487.27" x2="339.4378" y2="500.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-34" x1="317.4378" y1="589.27" x2="339.4378" y2="602.27" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-35" x1="227.4443" y1="690.08" x2="249.4443" y2="703.08" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#805e2d"/>
+      <stop offset="0.14" stop-color="#dac18a"/>
+      <stop offset="0.34" stop-color="#af8241"/>
+      <stop offset="0.52" stop-color="#f1d89b"/>
+      <stop offset="0.61" stop-color="#fcdfa2"/>
+      <stop offset="0.87" stop-color="#b78d49"/>
+      <stop offset="1" stop-color="#88602a"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-36" x1="43" y1="697.2" x2="203.7443" y2="697.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-37" x1="552.27559" y1="697.2" x2="391.5313" y2="697.2" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-38" x1="296.3378" y1="775.308" x2="298.9378" y2="780.708" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-39" x1="293.1128" y1="780.928" x2="295.7128" y2="786.328" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-40" x1="299.5628" y1="780.928" x2="302.1628" y2="786.328" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-41" x1="289.8878" y1="786.548" x2="292.4878" y2="791.948" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-42" x1="296.3378" y1="786.548" x2="298.9378" y2="791.948" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-43" x1="302.7878" y1="786.548" x2="305.3878" y2="791.948" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-44" x1="286.6628" y1="792.168" x2="289.2628" y2="797.568" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-45" x1="293.1128" y1="792.168" x2="295.7128" y2="797.568" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-46" x1="299.5628" y1="792.168" x2="302.1628" y2="797.568" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-47" x1="306.0128" y1="792.168" x2="308.6128" y2="797.568" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffe9b0"/>
+      <stop offset="0.52" stop-color="#d9b469"/>
+      <stop offset="1" stop-color="#96713b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-48" x1="278.6378" y1="787" x2="189.6378" y2="787" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-49" x1="278.6378" y1="790.45" x2="213.6378" y2="790.45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-50" x1="278.6378" y1="793.9" x2="237.6378" y2="793.9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-51" x1="316.6378" y1="787" x2="405.6378" y2="787" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-52" x1="316.6378" y1="790.45" x2="381.6378" y2="790.45" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-53" x1="316.6378" y1="793.9" x2="357.6378" y2="793.9" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#82602f"/>
+      <stop offset="0.43" stop-color="#dfb671"/>
+      <stop offset="0.65" stop-color="#efcb88"/>
+      <stop offset="1" stop-color="#836333"/>
+    </linearGradient>
+  </defs>
+  <title>Империя. Правила бильярдного зала. Чёрный и золото</title>
+  <desc>Правила поведения в бильярдном зале развлекательного центра «Империя». Чёрно-золотое оформление.</desc>
+  <g id="Чёрный_фон" data-name="Чёрный фон" transform="translate(8.5039370 8.5039370)">
+    <rect id="Тёплый_свет_на_чёрном_фоне" data-name="Тёплый свет на чёрном фоне" x="-8.50394" y="-8.50394" width="612.28347" height="858.89764" fill="url(#radial-gradient-1)"/>
+  </g>
+  <g id="Рамка___ар-деко" data-name="Рамка · ар-деко" transform="translate(8.5039370 8.5039370)">
+    <g id="Внешний_кант" data-name="Внешний кант">
+      <rect x="33.5" y="14.61" width="528.27559" height="0.78" fill="url(#linear-gradient-1)"/>
+      <rect x="33.5" y="826.49976" width="528.27559" height="0.78" fill="url(#linear-gradient-2)"/>
+      <rect x="14.61" y="33.5" width="0.78" height="774.88976" fill="url(#linear-gradient-3)"/>
+      <rect x="579.88559" y="33.5" width="0.78" height="774.88976" fill="url(#linear-gradient-4)"/>
+    </g>
+    <g id="Внутренний_кант" data-name="Внутренний кант">
+      <rect x="55" y="19.93" width="485.27559" height="0.34" fill="url(#linear-gradient-5)"/>
+      <rect x="55" y="821.61976" width="485.27559" height="0.34" fill="url(#linear-gradient-6)"/>
+      <rect x="19.93" y="55" width="0.34" height="731.88976" fill="url(#linear-gradient-7)"/>
+      <rect x="575.00559" y="55" width="0.34" height="731.88976" fill="url(#linear-gradient-8)"/>
+    </g>
+    <g id="Ступенчатый_угол" data-name="Ступенчатый угол">
+      <polyline points="15,33.6 15,15 33.6,15" fill="none" stroke="#b68c49" stroke-width="0.78" stroke-miterlimit="10"/>
+      <polyline points="20.1,55.1 20.1,35.6 27.5,35.6 27.5,27.5 35.6,27.5 35.6,20.1 55.1,20.1" fill="none" stroke="#c7a361" stroke-width="0.5" stroke-miterlimit="10"/>
+      <polyline points="15,47 23.6,47 23.6,40 31.6,40 31.6,31.6 40,31.6 40,23.6 47,23.6 47,15" fill="none" stroke="#cea864" stroke-width="0.68" stroke-miterlimit="10"/>
+      <polyline points="20.1,29.8 20.1,20.1 29.8,20.1" fill="none" stroke="#d3ae6d" stroke-width="1.35" stroke-miterlimit="10"/>
+      <polygon id="Ромб" points="33.95,36.8 36.8,33.95 39.65,36.8 36.8,39.65" fill="#d4ab67"/>
+      <polyline points="35.3,44.1 35.3,43.5 43.5,43.5 43.5,35.3 44.1,35.3" fill="none" stroke="#a07c43" stroke-width="0.45" stroke-miterlimit="10"/>
+    </g>
+    <g id="Ступенчатый_угол-2" data-name="Ступенчатый угол">
+      <polyline points="580.2756,33.6 580.2756,15 561.6756,15" fill="none" stroke="#b68c49" stroke-width="0.78" stroke-miterlimit="10"/>
+      <polyline points="575.1756,55.1 575.1756,35.6 567.7756,35.6 567.7756,27.5 559.6756,27.5 559.6756,20.1 540.1756,20.1" fill="none" stroke="#c7a361" stroke-width="0.5" stroke-miterlimit="10"/>
+      <polyline points="580.2756,47 571.6756,47 571.6756,40 563.6756,40 563.6756,31.6 555.2756,31.6 555.2756,23.6 548.2756,23.6 548.2756,15" fill="none" stroke="#cea864" stroke-width="0.68" stroke-miterlimit="10"/>
+      <polyline points="575.1756,29.8 575.1756,20.1 565.4756,20.1" fill="none" stroke="#d3ae6d" stroke-width="1.35" stroke-miterlimit="10"/>
+      <polygon id="Ромб-2" data-name="Ромб" points="555.6256,36.8 558.4756,33.95 561.3256,36.8 558.4756,39.65" fill="#d4ab67"/>
+      <polyline points="559.9756,44.1 559.9756,43.5 551.7756,43.5 551.7756,35.3 551.1756,35.3" fill="none" stroke="#a07c43" stroke-width="0.45" stroke-miterlimit="10"/>
+    </g>
+    <g id="Ступенчатый_угол-3" data-name="Ступенчатый угол">
+      <polyline points="580.2756,808.2898 580.2756,826.8898 561.6756,826.8898" fill="none" stroke="#b68c49" stroke-width="0.78" stroke-miterlimit="10"/>
+      <polyline points="575.1756,786.7898 575.1756,806.2898 567.7756,806.2898 567.7756,814.3898 559.6756,814.3898 559.6756,821.7898 540.1756,821.7898" fill="none" stroke="#c7a361" stroke-width="0.5" stroke-miterlimit="10"/>
+      <polyline points="580.2756,794.8898 571.6756,794.8898 571.6756,801.8898 563.6756,801.8898 563.6756,810.2898 555.2756,810.2898 555.2756,818.2898 548.2756,818.2898 548.2756,826.8898" fill="none" stroke="#cea864" stroke-width="0.68" stroke-miterlimit="10"/>
+      <polyline points="575.1756,812.0898 575.1756,821.7898 565.4756,821.7898" fill="none" stroke="#d3ae6d" stroke-width="1.35" stroke-miterlimit="10"/>
+      <polygon id="Ромб-3" data-name="Ромб" points="555.6256,805.0898 558.4756,802.2398 561.3256,805.0898 558.4756,807.9398" fill="#d4ab67"/>
+      <polyline points="559.9756,797.7898 559.9756,798.3898 551.7756,798.3898 551.7756,806.5898 551.1756,806.5898" fill="none" stroke="#a07c43" stroke-width="0.45" stroke-miterlimit="10"/>
+    </g>
+    <g id="Ступенчатый_угол-4" data-name="Ступенчатый угол">
+      <polyline points="15,808.2898 15,826.8898 33.6,826.8898" fill="none" stroke="#b68c49" stroke-width="0.78" stroke-miterlimit="10"/>
+      <polyline points="20.1,786.7898 20.1,806.2898 27.5,806.2898 27.5,814.3898 35.6,814.3898 35.6,821.7898 55.1,821.7898" fill="none" stroke="#c7a361" stroke-width="0.5" stroke-miterlimit="10"/>
+      <polyline points="15,794.8898 23.6,794.8898 23.6,801.8898 31.6,801.8898 31.6,810.2898 40,810.2898 40,818.2898 47,818.2898 47,826.8898" fill="none" stroke="#cea864" stroke-width="0.68" stroke-miterlimit="10"/>
+      <polyline points="20.1,812.0898 20.1,821.7898 29.8,821.7898" fill="none" stroke="#d3ae6d" stroke-width="1.35" stroke-miterlimit="10"/>
+      <polygon id="Ромб-4" data-name="Ромб" points="33.95,805.0898 36.8,802.2398 39.65,805.0898 36.8,807.9398" fill="#d4ab67"/>
+      <polyline points="35.3,797.7898 35.3,798.3898 43.5,798.3898 43.5,806.5898 44.1,806.5898" fill="none" stroke="#a07c43" stroke-width="0.45" stroke-miterlimit="10"/>
+    </g>
+  </g>
+  <g id="Знак_зала___корона__шар_и_кии" data-name="Знак зала · корона, шар и кии" transform="translate(8.5039370 8.5039370)">
+    <g id="Золотое_крыло" data-name="Золотое крыло">
+      <rect x="77.6378" y="63.525" width="134" height="0.45" fill="url(#linear-gradient-9)"/>
+      <rect x="96.6378" y="66.6" width="102.5" height="0.8" fill="url(#linear-gradient-10)"/>
+      <rect x="115.6378" y="70.025" width="71" height="0.45" fill="url(#linear-gradient-11)"/>
+      <polygon id="Ромб-5" data-name="Ромб" points="67.8378,67 71.6378,65.3 75.4378,67 71.6378,68.7" fill="#e1bb75"/>
+    </g>
+    <g id="Золотое_крыло-2" data-name="Золотое крыло">
+      <rect x="383.6378" y="63.525" width="134" height="0.45" fill="url(#linear-gradient-12)"/>
+      <rect x="396.1378" y="66.6" width="102.5" height="0.8" fill="url(#linear-gradient-13)"/>
+      <rect x="408.6378" y="70.025" width="71" height="0.45" fill="url(#linear-gradient-14)"/>
+      <polygon id="Ромб-6" data-name="Ромб" points="519.8378,67 523.6378,65.3 527.4378,67 523.6378,68.7" fill="#e1bb75"/>
+    </g>
+    <g id="Золотой_кий" data-name="Золотой кий">
+      <polygon id="Кий" points="219.07598,86.81541 376.52187,44.60464 376.78911,45.56827 220.09148,90.47721" fill="url(#linear-gradient-15)"/>
+      <polygon points="221.33194,87.4662 252.23225,79.14584 272.5834,73.9482 252.46208,79.97456 221.69004,88.75746" fill="#281e12"/>
+      <polygon points="221.97375,86.03853 222.74466,85.82473 223.74639,89.43687 222.97549,89.65066" fill="#2b1d0f"/>
+      <polygon points="225.83746,85.00268 226.36745,84.8557 227.35082,88.40162 226.82083,88.5486" fill="#2b1d0f"/>
+      <polygon points="244.19005,80.0824 244.69113,79.94344 245.58728,83.17485 245.0862,83.31382" fill="#2b1d0f"/>
+      <polygon points="246.1219,79.56448 246.55553,79.44422 247.4425,82.64253 247.00887,82.76279" fill="#2b1d0f"/>
+      <polygon points="371.69224,45.89945 372.46315,45.68566 372.75334,46.73205 371.98244,46.94584" fill="#2b1d0f"/>
+    </g>
+    <g id="Золотой_кий-2" data-name="Золотой кий">
+      <polygon id="Кий-2" data-name="Кий" points="375.18411,90.47721 218.48648,45.56827 218.75372,44.60464 376.19961,86.81541" fill="url(#linear-gradient-16)"/>
+      <polygon points="373.58555,88.75746 342.81351,79.97456 322.69219,73.9482 343.04334,79.14584 373.94365,87.4662" fill="#281e12"/>
+      <polygon points="372.3001,89.65066 371.5292,89.43687 372.53093,85.82473 373.30184,86.03853" fill="#2b1d0f"/>
+      <polygon points="368.45476,88.5486 367.92477,88.40162 368.90814,84.8557 369.43813,85.00268" fill="#2b1d0f"/>
+      <polygon points="350.1894,83.31382 349.68831,83.17485 350.58446,79.94344 351.08555,80.0824" fill="#2b1d0f"/>
+      <polygon points="348.26672,82.76279 347.83309,82.64253 348.72006,79.44422 349.15369,79.56448" fill="#2b1d0f"/>
+      <polygon points="223.29315,46.94584 222.52225,46.73205 222.81244,45.68566 223.58335,45.89945" fill="#2b1d0f"/>
+    </g>
+    <g id="Чёрный_шар_с_золотой_восьмёркой" data-name="Чёрный шар с золотой восьмёркой">
+      <circle id="Тень_ободка" data-name="Тень ободка" cx="297.6378" cy="67" r="19.35" fill="#0d0d0f"/>
+      <circle id="Золотой_ободок" data-name="Золотой ободок" cx="297.6378" cy="67" r="18.81" fill="url(#linear-gradient-17)"/>
+      <circle id="Чёрный_лак" data-name="Чёрный лак" cx="297.6378" cy="67" r="18.05" fill="url(#radial-gradient-2)"/>
+      <circle id="Золотая_вставка" data-name="Золотая вставка" cx="297.6378" cy="67" r="9.3499" fill="url(#linear-gradient-18)"/>
+      <text id="Восьмёрка" transform="matrix(1 0 0 1 297.6378 72.8121)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="15.8118" fill="#101010" text-anchor="middle">8</text>
+      <path id="Отражение_света" data-name="Отражение света" d="M284.1003 60.4298 C285.6165 55.2675 290.3456 52.14485 294.80395 51.63945 C295.48985 51.5853 295.41765 52.2712 295.0386 52.43365 C289.3709 54.16645 286.6273 57.3613 285.02085 60.77275 C284.6779 61.3323 283.97395 60.98935 284.1003 60.4298 Z" fill="#fff2c6"/>
+      <path id="Нижний_рефлекс" data-name="Нижний рефлекс" d="M286.3746 78.0105 C294.87615 86.76475 309.35225 83.87675 313.17885 72.5955 C310.5977 84.09335 294.7498 87.9741 286.3746 78.0105 Z" fill="#947343"/>
+      <ellipse cx="297.3851" cy="51.8741" rx="0.95665" ry="0.37905" fill="#ffebb0"/>
+    </g>
+    <g id="Корона__Империи_" data-name="Корона «Империи»">
+      <polygon points="297.6378,26.9 294.3378,34.25 297.6378,39.2 300.9378,34.25" fill="url(#linear-gradient-19)"/>
+      <polygon points="296.4878,40.2 292.1378,33.6 289.3378,30.4 289.9378,36.4 292.4378,40.2" fill="url(#linear-gradient-19)"/>
+      <polygon points="291.0378,40.2 287.4378,35.3 282.4378,32.8 285.7378,40.2" fill="url(#linear-gradient-19)"/>
+      <polygon points="298.7878,40.2 303.1378,33.6 305.9378,30.4 305.3378,36.4 302.8378,40.2" fill="url(#linear-gradient-19)"/>
+      <polygon points="304.2378,40.2 307.8378,35.3 312.8378,32.8 309.5378,40.2" fill="url(#linear-gradient-19)"/>
+      <polygon points="286.0378,41.6 309.2378,41.6 308.7378,43.2 286.5378,43.2" fill="url(#linear-gradient-19)"/>
+      <rect x="287.0378" y="44.565" width="21.2" height="0.67" fill="url(#linear-gradient-19)"/>
+    </g>
+    <text id="Империя" transform="matrix(1 0 0 1 297.6378 105.6)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="16.65" fill="#f5daa3" letter-spacing="3.08025" text-anchor="middle">ИМПЕРИЯ</text>
+    <text id="Правила_поведения" data-name="Правила поведения" transform="matrix(1 0 0 1 297.6378 153.4)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="46.1" fill="url(#linear-gradient-20)" letter-spacing="-0.3688" text-anchor="middle">Правила поведения</text>
+    <g id="Подзаголовок">
+      <text id="В_бильярдном_зале" data-name="В бильярдном зале" transform="matrix(1 0 0 1 297.6378 181.1)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.15" font-weight="500" fill="#f0d7a2" letter-spacing="3.14685" text-anchor="middle">В БИЛЬЯРДНОМ ЗАЛЕ</text>
+      <polygon id="Ромб-7" data-name="Ромб" points="175.2378,176.8 178.6378,174.9 182.0378,176.8 178.6378,178.7" fill="#e1bb75"/>
+      <rect x="56.6378" y="176.54" width="115" height="0.52" fill="url(#linear-gradient-21)"/>
+      <polygon id="Ромб-8" data-name="Ромб" points="413.2378,176.8 416.6378,174.9 420.0378,176.8 416.6378,178.7" fill="#e1bb75"/>
+      <rect x="423.6378" y="176.54" width="115" height="0.52" fill="url(#linear-gradient-22)"/>
+    </g>
+  </g>
+  <g id="Разделитель_колонок" data-name="Разделитель колонок" transform="translate(8.5039370 8.5039370)">
+    <g id="Вертикальная_линейка_с_ромбами" data-name="Вертикальная линейка с ромбами">
+      <rect x="297.4128" y="215" width="0.45" height="203" fill="url(#linear-gradient-23)"/>
+      <rect x="297.4128" y="444" width="0.45" height="209" fill="url(#linear-gradient-24)"/>
+      <polygon id="Ромб-9" data-name="Ромб" points="295.8878,211 297.6378,207.2 299.3878,211 297.6378,214.8" fill="#e1bb75"/>
+      <polygon id="Ромб-10" data-name="Ромб" points="295.8878,657 297.6378,653.2 299.3878,657 297.6378,660.8" fill="#e1bb75"/>
+      <g id="Ромб_с_гранью" data-name="Ромб с гранью">
+        <polygon points="294.0738,431 297.6378,424.004 301.2018,431 297.6378,437.996" fill="none" stroke="#d7ad60" stroke-width="0.57" stroke-miterlimit="10"/>
+        <polygon id="Ромб-11" data-name="Ромб" points="296.1198,431 297.6378,427.766 299.1558,431 297.6378,434.234" fill="#d7ad60"/>
+      </g>
+      <circle cx="297.6378" cy="420" r="0.85" fill="#e1bb75"/>
+      <circle cx="297.6378" cy="442" r="0.85" fill="#e1bb75"/>
+    </g>
+  </g>
+  <g id="У_стола___правила_1-5" data-name="У стола · правила 1-5" transform="translate(8.5039370 8.5039370)">
+    <g id="_1._Бильярдный_стол" data-name="1. Бильярдный стол">
+      <g id="Номер_1" data-name="Номер 1">
+        <circle cx="52.55" cy="217.27" r="10.55" fill="none" stroke="url(#linear-gradient-25)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_1-2" data-name="Номер 1" transform="matrix(1 0 0 1 52.55 221.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">1</text>
+      </g>
+      <text id="Тема___Бильярдный_стол" data-name="Тема · Бильярдный стол" transform="matrix(1 0 0 1 73.75 223)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Бильярдный стол</text>
+      <text id="Правило_1" data-name="Правило 1" transform="matrix(1 0 0 1 41.9 246.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Не садитесь и не ложитесь на стол.</tspan><tspan x="0" y="15.9">Не ставьте на него еду и напитки,</tspan><tspan x="0" y="31.8">не кладите сумки и одежду.</tspan></text>
+    </g>
+    <g id="_2._Посуда" data-name="2. Посуда">
+      <g id="Номер_2" data-name="Номер 2">
+        <circle cx="52.55" cy="319.27" r="10.55" fill="none" stroke="url(#linear-gradient-26)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_2-2" data-name="Номер 2" transform="matrix(1 0 0 1 52.55 323.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">2</text>
+      </g>
+      <text id="Тема___Посуда" data-name="Тема · Посуда" transform="matrix(1 0 0 1 73.75 325)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Посуда</text>
+      <text id="Правило_2" data-name="Правило 2" transform="matrix(1 0 0 1 41.9 348.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Бокалы и тарелки ставьте только</tspan><tspan x="0" y="15.9">на специальные столики и подставки.</tspan></text>
+    </g>
+    <g id="_3._Мел" data-name="3. Мел">
+      <g id="Номер_3" data-name="Номер 3">
+        <circle cx="52.55" cy="406.27" r="10.55" fill="none" stroke="url(#linear-gradient-27)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_3-2" data-name="Номер 3" transform="matrix(1 0 0 1 52.55 410.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">3</text>
+      </g>
+      <text id="Тема___Мел" data-name="Тема · Мел" transform="matrix(1 0 0 1 73.75 412)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Мел</text>
+      <text id="Правило_3" data-name="Правило 3" transform="matrix(1 0 0 1 41.9 435.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Используйте мел только для кия.</tspan><tspan x="0" y="15.9">Не мелите кий над сукном.</tspan></text>
+    </g>
+    <g id="_4._Удары" data-name="4. Удары">
+      <g id="Номер_4" data-name="Номер 4">
+        <circle cx="52.55" cy="493.27" r="10.55" fill="none" stroke="url(#linear-gradient-28)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_4-2" data-name="Номер 4" transform="matrix(1 0 0 1 52.55 497.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">4</text>
+      </g>
+      <text id="Тема___Удары" data-name="Тема · Удары" transform="matrix(1 0 0 1 73.75 499)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Удары</text>
+      <text id="Правило_4" data-name="Правило 4" transform="matrix(1 0 0 1 41.9 522.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Не бейте по шарам с размаха.</tspan><tspan x="0" y="15.9">Прыжковые удары запрещены.</tspan></text>
+    </g>
+    <g id="_5._Инвентарь" data-name="5. Инвентарь">
+      <g id="Номер_5" data-name="Номер 5">
+        <circle cx="52.55" cy="595.27" r="10.55" fill="none" stroke="url(#linear-gradient-29)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_5-2" data-name="Номер 5" transform="matrix(1 0 0 1 52.55 599.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">5</text>
+      </g>
+      <text id="Тема___Инвентарь" data-name="Тема · Инвентарь" transform="matrix(1 0 0 1 73.75 601)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Инвентарь</text>
+      <text id="Правило_5" data-name="Правило 5" transform="matrix(1 0 0 1 41.9 624.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Берите кии и шары только</tspan><tspan x="0" y="15.9">из комплекта вашего стола.</tspan><tspan x="0" y="31.8">Не выносите их из зала.</tspan></text>
+    </g>
+  </g>
+  <g id="В_зале___правила_6-10" data-name="В зале · правила 6-10" transform="translate(8.5039370 8.5039370)">
+    <g id="_6._Кий" data-name="6. Кий">
+      <g id="Номер_6" data-name="Номер 6">
+        <circle cx="328.4378" cy="217.27" r="10.55" fill="none" stroke="url(#linear-gradient-30)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_6-2" data-name="Номер 6" transform="matrix(1 0 0 1 328.4378 221.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">6</text>
+      </g>
+      <text id="Тема___Кий" data-name="Тема · Кий" transform="matrix(1 0 0 1 349.6378 223)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Кий</text>
+      <text id="Правило_6" data-name="Правило 6" transform="matrix(1 0 0 1 317.7878 246.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Не стучите кием по полу и стенам.</tspan><tspan x="0" y="15.9">Не используйте его как указку</tspan><tspan x="0" y="31.8">или оружие.</tspan></text>
+    </g>
+    <g id="_7._Еда_и_алкоголь" data-name="7. Еда и алкоголь">
+      <g id="Номер_7" data-name="Номер 7">
+        <circle cx="328.4378" cy="319.27" r="10.55" fill="none" stroke="url(#linear-gradient-31)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_7-2" data-name="Номер 7" transform="matrix(1 0 0 1 328.4378 323.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">7</text>
+      </g>
+      <text id="Тема___Еда_и_алкоголь" data-name="Тема · Еда и алкоголь" transform="matrix(1 0 0 1 349.6378 325)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Еда и алкоголь</text>
+      <text id="Правило_7" data-name="Правило 7" transform="matrix(1 0 0 1 317.7878 348.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Не приносите с собой еду и алкоголь.</tspan><tspan x="0" y="15.9">Заказы принимает официант.</tspan></text>
+    </g>
+    <g id="_8._Допуск_к_игре" data-name="8. Допуск к игре">
+      <g id="Номер_8" data-name="Номер 8">
+        <circle cx="328.4378" cy="406.27" r="10.55" fill="none" stroke="url(#linear-gradient-32)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_8-2" data-name="Номер 8" transform="matrix(1 0 0 1 328.4378 410.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">8</text>
+      </g>
+      <text id="Тема___Допуск_к_игре" data-name="Тема · Допуск к игре" transform="matrix(1 0 0 1 349.6378 412)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Допуск к игре</text>
+      <text id="Правило_8" data-name="Правило 8" transform="matrix(1 0 0 1 317.7878 435.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Гости в состоянии сильного</tspan><tspan x="0" y="15.9">опьянения к игре не допускаются.</tspan></text>
+    </g>
+    <g id="_9._Гости_до_18_лет" data-name="9. Гости до 18 лет">
+      <g id="Номер_9" data-name="Номер 9">
+        <circle cx="328.4378" cy="493.27" r="10.55" fill="none" stroke="url(#linear-gradient-33)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_9-2" data-name="Номер 9" transform="matrix(1 0 0 1 328.4378 497.92)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="12.65" fill="#f5daa3" text-anchor="middle">9</text>
+      </g>
+      <text id="Тема___Гости_до_18_лет" data-name="Тема · Гости до 18 лет" transform="matrix(1 0 0 1 349.6378 499)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Гости до 18 лет</text>
+      <text id="Правило_9" data-name="Правило 9" transform="matrix(1 0 0 1 317.7878 522.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">В зал можно только со взрослым</tspan><tspan x="0" y="15.9">и </tspan><tspan x="10.32624" y="15.9" font-weight="600" fill="#f5daa3">не позднее 22:00</tspan><tspan x="113.95224" y="15.9">. Сопровождающий</tspan><tspan x="0" y="31.8">отвечает за поведение ребёнка.</tspan></text>
+    </g>
+    <g id="_10._Соседние_столы" data-name="10. Соседние столы">
+      <g id="Номер_10" data-name="Номер 10">
+        <circle cx="328.4378" cy="595.27" r="10.55" fill="none" stroke="url(#linear-gradient-34)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_10-2" data-name="Номер 10" transform="matrix(1 0 0 1 328.4378 599.39)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="11.1" fill="#f5daa3" text-anchor="middle">10</text>
+      </g>
+      <text id="Тема___Соседние_столы" data-name="Тема · Соседние столы" transform="matrix(1 0 0 1 349.6378 601)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="17.45" fill="#ebc780">Соседние столы</text>
+      <text id="Правило_10" data-name="Правило 10" transform="matrix(1 0 0 1 317.7878 624.6)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848"><tspan x="0" y="0">Не мешайте игре за соседними</tspan><tspan x="0" y="15.9">столами. Не комментируйте её</tspan><tspan x="0" y="31.8">громко и не подсказывайте.</tspan></text>
+    </g>
+  </g>
+  <g id="Заключительное_правило" data-name="Заключительное правило" transform="translate(8.5039370 8.5039370)">
+    <g id="_11._Нарушения" data-name="11. Нарушения">
+      <g id="Номер_11" data-name="Номер 11">
+        <circle cx="238.4443" cy="696.08" r="10.55" fill="none" stroke="url(#linear-gradient-35)" stroke-width="0.73" stroke-miterlimit="10"/>
+        <text id="Номер_11-2" data-name="Номер 11" transform="matrix(1 0 0 1 238.4443 700.2)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="11.1" fill="#f5daa3" text-anchor="middle">11</text>
+      </g>
+      <text id="Тема___Нарушения" data-name="Тема · Нарушения" transform="matrix(1 0 0 1 259.7443 702.2)" x="0" y="0" xml:space="preserve" font-family="Prata, sans-serif" font-size="18.3" fill="#ebc780">Нарушения</text>
+      <rect x="43" y="695.8" width="160.7443" height="0.6" fill="url(#linear-gradient-36)"/>
+      <polygon id="Ромб-12" data-name="Ромб" points="206.1943,696.1 209.2443,694.6 212.2943,696.1 209.2443,697.6" fill="#e1bb75"/>
+      <rect x="391.5313" y="695.8" width="160.74429" height="0.6" fill="url(#linear-gradient-37)"/>
+      <polygon id="Ромб-13" data-name="Ромб" points="382.9813,696.1 386.0313,694.6 389.0813,696.1 386.0313,697.6" fill="#e1bb75"/>
+      <text id="Правило_11" data-name="Правило 11" transform="matrix(1 0 0 1 297.6378 726.2)" x="0" y="0" xml:space="preserve" font-family="'Golos Text', sans-serif" font-size="12.12" fill="#f3ead9" letter-spacing="-0.04848" text-anchor="middle"><tspan x="0" y="0">При нарушении правил администрация вправе отказать в обслуживании</tspan><tspan x="0" y="16.7">или попросить покинуть зал. Оплата за время игры не возвращается.</tspan></text>
+    </g>
+  </g>
+  <g id="Орнамент___пирамида" data-name="Орнамент · пирамида" transform="translate(8.5039370 8.5039370)">
+    <g id="Пирамида_и_золотые_крылья" data-name="Пирамида и золотые крылья">
+      <circle cx="297.6378" cy="778.008" r="2.79" fill="url(#linear-gradient-38)"/>
+      <circle cx="294.4128" cy="783.628" r="2.79" fill="url(#linear-gradient-39)"/>
+      <circle cx="300.8628" cy="783.628" r="2.79" fill="url(#linear-gradient-40)"/>
+      <circle cx="291.1878" cy="789.248" r="2.79" fill="url(#linear-gradient-41)"/>
+      <circle cx="297.6378" cy="789.248" r="2.79" fill="url(#linear-gradient-42)"/>
+      <circle cx="304.0878" cy="789.248" r="2.79" fill="url(#linear-gradient-43)"/>
+      <circle cx="287.9628" cy="794.868" r="2.79" fill="url(#linear-gradient-44)"/>
+      <circle cx="294.4128" cy="794.868" r="2.79" fill="url(#linear-gradient-45)"/>
+      <circle cx="300.8628" cy="794.868" r="2.79" fill="url(#linear-gradient-46)"/>
+      <circle cx="307.3128" cy="794.868" r="2.79" fill="url(#linear-gradient-47)"/>
+      <rect x="189.6378" y="786.7" width="89" height="0.6" fill="url(#linear-gradient-48)"/>
+      <rect x="213.6378" y="790.23" width="61.2" height="0.44" fill="url(#linear-gradient-49)"/>
+      <rect x="237.6378" y="793.68" width="33.4" height="0.44" fill="url(#linear-gradient-50)"/>
+      <polygon id="Ромб-14" data-name="Ромб" points="180.5878,787 183.6378,785.52 186.6878,787 183.6378,788.48" fill="#e1bb75"/>
+      <rect x="316.6378" y="786.7" width="89" height="0.6" fill="url(#linear-gradient-51)"/>
+      <rect x="320.4378" y="790.23" width="61.2" height="0.44" fill="url(#linear-gradient-52)"/>
+      <rect x="324.2378" y="793.68" width="33.4" height="0.44" fill="url(#linear-gradient-53)"/>
+      <polygon id="Ромб-15" data-name="Ромб" points="408.5878,787 411.6378,785.52 414.6878,787 411.6378,788.48" fill="#e1bb75"/>
+    </g>
+  </g>
+</svg>

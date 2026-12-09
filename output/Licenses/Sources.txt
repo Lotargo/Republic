@@ -1,0 +1,19 @@
+Материалы макета «Империя. Правила бильярдного зала»
+
+Шрифты
+
+Golos Text
+https://fonts.google.com/specimen/Golos+Text
+https://github.com/google/fonts/tree/main/ofl/golostext
+SIL Open Font License 1.1, файл Golos-Text-OFL.txt
+
+Oswald
+https://fonts.google.com/specimen/Oswald
+https://github.com/google/fonts/tree/main/ofl/oswald
+SIL Open Font License 1.1, файл Oswald-OFL.txt
+
+Знак короны
+
+Tabler Icons, Crown Filled. В макете изменены размер и цвет.
+https://github.com/tabler/tabler-icons/blob/main/icons/filled/crown.svg
+MIT, файл Tabler-Icons-MIT.txt
