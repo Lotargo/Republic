@@ -1,13 +1,21 @@
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, existsSync } from 'node:fs';
 import { marked } from 'marked';
 
 process.chdir(import.meta.dirname);
 const out = '../_site/';
 const outFonts = out + 'fonts/';
+const outImages = out + 'images/';
 const docs = '../docs/iiko/';
 const read = file => readFileSync(file, 'utf8');
 const write = (file, data) => writeFileSync(out + file, data);
 mkdirSync(outFonts, { recursive: true });
+
+if (existsSync('images')) {
+  mkdirSync(outImages, { recursive: true });
+  for (const img of readdirSync('images')) {
+    if (/\.(png|webp|jpe?g|svg)$/i.test(img)) copyFileSync('images/' + img, outImages + img);
+  }
+}
 
 for (const file of ['style.css', 'app.js', '../demo.html', docs + 'api-catalog.json', docs + 'floor-resource-map.csv']) {
   copyFileSync(file, out + file.split('/').pop());

@@ -20,7 +20,8 @@ try {
         document.fonts.load('600 16px "OpenAI Sans"'),
         document.fonts.load('400 16px "Inter"'),
         document.fonts.load('600 16px "Inter"'),
-        document.fonts.load('400 14px "JetBrains Mono"')
+        document.fonts.load('400 14px "JetBrains Mono"'),
+        ...[...document.querySelectorAll('article img')].map(img => img.decode().catch(() => {}))
       ]);
       await document.fonts.ready;
     });

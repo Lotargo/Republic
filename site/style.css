@@ -891,6 +891,35 @@ article pre code {
   color: var(--text-secondary);
 }
 
+.editorial-figure {
+  margin: 24px 0 32px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-outline);
+  background: #0d0e12;
+}
+
+:root[data-theme="light"] .editorial-figure {
+  box-shadow: 0 14px 36px -12px rgba(13, 13, 13, 0.16);
+}
+
+.editorial-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.editorial-figure figcaption {
+  padding: 11px 16px;
+  background: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
 @media (max-width: 720px) {
   .compare-grid,
   .flow-visual,
@@ -1287,8 +1316,14 @@ dialog input::placeholder {
   tr,
   .compare-card,
   .flow-step,
-  .roadmap-phase {
+  .roadmap-phase,
+  .editorial-figure {
     break-inside: avoid;
+  }
+
+  .editorial-figure img {
+    max-height: 75mm;
+    object-fit: cover;
   }
   table,
   .methods {
