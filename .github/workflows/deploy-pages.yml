@@ -35,33 +35,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: "22"
-          cache: "npm"
-          cache-dependency-path: |
-            pilots/floor-map/package-lock.json
-            site/package-lock.json
 
-      - name: Build documentation, search and PDFs
-        working-directory: site
-        run: |
-          npm ci
-          npm run build
-          npm run pdf
-
-      - name: Install floor-map dependencies
-        working-directory: pilots/floor-map
-        run: npm ci
-
-      - name: Build floor-map static export
-        working-directory: pilots/floor-map
-        env:
-          BASE_PATH: /Republic/pilots/floor-map
-        run: npm run build
-
-      - name: Assemble GitHub Pages bundle
-        run: |
-          mkdir -p _site/pilots/floor-map
-          cp -r pilots/floor-map/out/* _site/pilots/floor-map/
-          touch _site/.nojekyll
+      - name: Build landing page
+        run: node site/build.mjs
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

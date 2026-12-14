@@ -4,3 +4,17 @@ out/
 .DS_Store
 *.log
 _site/
+/.local/
+
+# Local documentation, print layouts and private documentation build
+/docs/
+/ROADMAP.md
+/demo.html
+/site/overview.md
+/site/plan.html
+/site/build-docs.mjs
+/site/pdf.mjs
+/site/app.js
+/site/pdf/
+/pdf/
+/AGENTS.md
